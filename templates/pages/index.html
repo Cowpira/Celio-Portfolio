@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+          <title>{{ data.name }} | {{ data.role }}</title>
+
+          <!-- Google Fonts -->
+          <link rel="preconnect" href="https://googleapis.com">
+          <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+          <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+          <link href="https://fonts.googleapis.com/css2?family=Waterfall&display=swap" rel="stylesheet">
+          <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+          <!-- CSS for Bootstrap 5 & icons -->
+          <link rel="stylesheet" href="{{ url_for('static', path='/icons/bootstrap-icons.min.css') }}">
+          <link rel="stylesheet" href="{{ url_for('static', path='/css/bootstrap.min.css') }}">
+          <link rel="stylesheet" href="{{ url_for('static', path='/css/animate.min.css') }}">
+          <link rel="stylesheet" href="{{ url_for('static', path='/css/style.css') }}">
+    </head>
+
+    <body>
+        <nav class="navbar navbar-expand-md navbar-dark navbar-custom fixed-top px-3">
+            <a class="navbar-brand mr-2" href="http://127.0.0.1:8000/">
+                <div class="signature-wrapper">
+                   <span class="signature signature-first signature-color" data-animate="animate__fadeInUp animate__slower animate__delay-1s">
+                    {{ data.name.split(' ')[0] }}
+                   </span>
+                    <span class="signature signature-second signature-color" data-animate="animate__fadeInUp animate__slower animate__delay-2s">
+                        {{ data.name.split(' ')[2] }}
+                    </>
+                </div>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="hamburger-box">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">Journey</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#education">Education</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#experience">Experience</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#projects">Projects</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#skills">Skills</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a id="openContactModal" href="#" class="btn btn-sm btn-accent">
+                            <i class="bi bi-send-fill"></i> Contact
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+
+        <!-- Hero Section -->
+        <header class="hero-section position-relative overflow-hidden">
+            <div class="row d-flex justify-content-center">
+
+                <div class="mt-3 col-sm-3 col-md-4 d-none d-sm-flex justify-content-center align-items-end">
+                    <img src="{{ url_for('static', path='images/celio.png') }}"
+                        class="hero-portrait" alt="{{ data.name }}">
+                </div>
+
+                <div class="col-11 col-sm-9 col-md-8 col-xxl-6 mt-5 p-3 position-relative" style="z-index: 2;">
+                    <p class="mono text-green mb-2">
+                        <i class="bi bi-geo-fill me-2"></i> {{ data.location }} <br>
+                        &bull; Open to Software Developer Roles
+                    </p>
+
+                    <div class="align-items-center">
+                        <h1 class="display-4 fw-bold py-4">
+                            Hi. <br>
+                            I’m <span id="name_role" class="text-gradient typewriter"></span>
+                            <span id="cursor" class="cursor text-gradient">|</span><br>
+                            I build fast and scalable web applications.
+                        </h1>
+
+                        <p class="lead hero-text py-4 text-justify" data-animate="animate__animated animate__fadeInUp animate__slow"
+                            style="max-width: 710px;">
+                            Graduated in Computer Science & System Analisys with a multi-language background in
+                            <strong class="text-light fw-bold">Python<small class="text-light"> (FastAPI, Flask, Django)</small></strong>,
+                            <strong class="text-light fw-bold">Java</strong>, and <strong class="text-light fw-bold">C#/.NET</strong>.
+                            I turn complex backend logic into clean and responsive user experiences.
+                        </p>
+
+                        <div class="d-flex flex-wrap gap-3 mt-4">
+                            <a href="#projects" class="btn btn-accent" data-animate="animate__animated animate__fadeInUp animate__delay-1s animate__slow">
+                                <i class="bi bi-file-earmark-code-fill me-2"></i> Featured Works
+                            </a>
+
+                            <a href="{{ data.github }}" target="_blank" class="btn btn-outline-purple" data-animate="animate__animated animate__fadeInUp animate__delay-2s animate__slow">
+                                <i class="bi bi-github"></i> GitHub
+                            </a>
+
+                            <a href="{{ data.linkedin }}" target="_blank" class="btn btn-outline-blue" data-animate="animate__animated animate__fadeInUp animate__delay-3s animate__slow">
+                                <i class="bi bi-linkedin"></i> LinkedIn
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+
+        <!-- About & Journey -->
+        <section id="about" class="py-4 section-divider">
+            <div class="container-section">
+                <div class="col-12 col-lg-10 offset-lg-2">
+                    <span class="mono text-green small text-uppercase">Journey</span>
+                    <h2 class="fw-bold mb-3">From <label class="text-gradient display-6" data-animate="animate__animated animate__fadeInLeft animate__delay-1s animate__slow">Brazil</label>
+                        to <label class="text-role display-6" data-animate="animate__animated animate__fadeInRight animate__delay-1s animate__slow">Texas</label>: Built on Adaptability
+                    </h2>
+                </div>
+
+                <div class="row d-flex justify-content-around">
+                    <!-- Animated SVG from Brazil to USA -->
+                    {% include "brazil_usa_avg.html" ignore missing %}
+
+                    <div class="col-12 col-sm-11 col-md-6 col-lg-5 col-xxl-4 mt-3">
+                        <span class="d-none d-xxl-block"><br><br></span>
+                        <p class="texts py-2 lh-lg text-justify" data-animate="animate__animated animate__fadeIn animate__delay-1s animate__slow">
+                            My path into software engineering is driven by persistence and continuous learning. After building my early
+                            foundation with a thecnical degree in <b class="text-green fs-5">Systems Analysis</b> and
+                            <strong class="text-light">.NET / C# development</strong> in Brazil, I moved to Texas in 2017 with a clear
+                            goal: master a new language and earn my Bachelor’s in Computer Science.
+                        </p>
+
+                        <p class="texts py-2 lh-lg" data-animate="animate__animated animate__fadeIn animate__delay-2s animate__slower">
+                            In 2024, I graduated from the <b class="text-blue fs-5">University of Texas at Dallas</b>. Adapting to a new
+                            country, becoming fluent in English, and balancing rigorous CS coursework with real-world development shaped how I
+                            engineer software today. I don’t just rely on documentation—I dig into systems, resolve bottlenecks, and ship clean,
+                            user-friendly applications.
+                        </p>
+
+                        <p class="texts py-2 lh-lg mb-0 text-justify" data-animate="animate__animated animate__fadeIn animate__delay-3s animate__slower">
+                            Today, I specialize in modern <strong class="text-light">Python</strong> ecosystems (<strong class="text-blue">FastAPI, Flask, Django</strong>)
+                            and cloud deployment <strong class="text-light">AWS: EC2, Lambda</strong>, backed by years of cross-platform discipline.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Education & Certifications -->
+        <section id="education" class="py-5 section-divider">
+            <div class="d-flex justify-content-center mb-4 mt-5">
+                <div class="px-3">
+                    <span class="mono text-blue small text-uppercase">Education & Certification</span>
+
+                    <h2 class="fw-bold mb-0 mt-3" data-animate="animate__animated animate__fadeIn animate__slow">Formation</h2>
+                    <div class="col p-5 mt-3 card-highlights">
+                        <h5 class="fw-bolder fs-4 mb-3 card-highlights-title" data-animate="animate__animated animate__fadeInDown animate__delay-1s animate__slow">
+                            Personal Highlights
+                        </h5>
+
+                        <ul class="list-unstyled mb-0 d-grid gap-3">
+                            <li class="d-flex align-items-start">
+                                <i class="bi bi-mortarboard-fill text-green fs-4 me-3" data-animate="animate__animated animate__fadeInRight animate__slower"></i>
+                                <div>
+                                    <strong class="d-block fs-5">B.S. in Computer Science</strong>
+                                    <span class="texts small">University of Texas at Dallas</span>
+                                </div>
+                            </li>
+
+                            <li class="d-flex align-items-start">
+                                <i class="bi bi-code-square text-blue fs-4 me-3" data-animate="animate__animated animate__fadeInRight animate__slower"></i>
+                                <div>
+                                    <strong class="d-block fs-5">Technical Degree in Systems Analysis</strong>
+                                    <span class="texts small">Fatec Dom Amaury Castanho (Brazil)</span>
+                                </div>
+                            </li>
+
+                            <li class="d-flex align-items-start">
+                                <i class="bi bi-translate text-green fs-4 me-3" data-animate="animate__animated animate__fadeInRight animate__slower"></i>
+                                <div>
+                                    <strong class="d-block fs-5">Bilingual Communicator</strong>
+                                    <span class="texts small">English (Fluent), Portuguese (Fluent)</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <h2 class="fw-bold mb-0 mt-5" data-animate="animate__animated animate__fadeIn animate__slow">Courses & Certification</h2>
+                    <div class="col p-5 mt-3 card-highlights">
+                    <h5 class="fw-bolder fs-4 mb-3 card-highlights-title" data-animate="animate__animated animate__fadeInDown animate__delay-1s animate__slow">
+                        Goals Highlights
+                    </h5>
+
+                    <ul class="list-unstyled mb-0 d-grid gap-3">
+                        <li class="d-flex align-items-start">
+                            <i class="bi bi-diagram-3-fill text-green fs-4 me-3" data-animate="animate__animated animate__fadeInRight animate__slower"></i>
+                            <div>
+                                <strong class="d-block fs-5">AI Training</strong>
+                                <span class="texts small">Deep Learning AI (In Progress)</span>
+                            </div>
+                        </li>
+
+                        <li class="d-flex align-items-start">
+                            <i class="bi bi-cloud-check-fill text-blue fs-4 me-3" data-animate="animate__animated animate__fadeInRight animate__slower"></i>
+                            <div>
+                                <strong class="d-block fs-5">Cloud Manager</strong>
+                                <span class="texts small">AWS Cloud Practitioner (In Progress)</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Experiences -->
+        <section id="experience" class="py-4 section-divider">
+            <div class="container-section">
+                <div class="col-md-10 offset-md-1 d-flex justify-content-between align-items-end mb-4">
+                    <div>
+                        <span class="mono text-blue small text-uppercase">Works</span>
+                        <h2 class="fw-bold mb-0" data-animate="animate__animated animate__fadeIn animate__delay-1s animate__slow">Past Experiences</h2>
+                    </div>
+
+                    <a href="{{ data.github }}" target="_blank" class="text-decoration-none text-green small fw-semibold">
+                        More on GitHub <i class="bi bi-arrow-up-right"></i>
+                    </a>
+                </div>
+
+                <div class="row justify-content-evenly g-4">
+                    {% for exp in data.experiences %}
+                        <div class="col-11 col-sm-9 col-md-6 col-lg-5 col-xxl-4">
+                            <div class="portfolio-card card-green p-4 h-100 d-flex flex-column justify-content-between"
+                                data-animate="animate__animated animate__fadeInUp animate__slower" style="animation-delay: {{ loop.index0 * 0.65 }}s;">
+                                <div>
+                                    <div class="d-flex align-items-start mb-2">
+                                        <span class="mono text-green small">{{ exp.company }}</span>
+                                    </div>
+
+                                    <h4 class="fw-bold mb-3">{{ exp.title }}</h4>
+                                    <p class="texts mb-3">{{ exp.summary }}</p>
+
+                                    <div class="impact-box mb-3">
+                                        <strong class="text-green">Key Impact:</strong> {{ exp.impact }}
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="py-3">
+                                        {% for tech in exp.stack %}
+                                            <span class="tech-badge mono">{{ tech }}</span>
+                                        {% endfor %}
+                                    </div>
+
+                                    <div class="d-flex justify-content-between gap-3 mt-2 border-top border-secondary border-opacity-25" style="font-size: 14px;">
+                                        <div>
+                                            {% if exp.github_url %}
+                                                <a href="{{ exp.github_url }}" target="_blank" class="text-decoration-none text-light small">
+                                                    <i class="bi bi-github me-1 text-purple"></i> Source Code
+                                                </a>
+                                            {% endif %}
+
+                                            {% if exp.live_url %}
+                                                <a href="{{ exp.live_url }}" target="_blank" class="text-decoration-none ms-1 text-light small">
+                                                    <i class="bi bi-box-arrow-up-right me-1 text-green"></i> Live Demo
+                                                </a>
+                                            {% endif %}
+                                        </div>
+
+                                        <div class="text-end">
+                                            <span class="texts small">{{ exp.period }}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <div class="row justify-content-center mt-5">
+                    <button type="button" id="loadMoreExp" class="skill-pill-card contacts-pill text-light" title="Load more jobs"
+                        data-bs-toggle="collapse" data-bs-target="#olderExperience" aria-expanded="false" aria-controls="olderExperience">
+                        <i class="bi bi-plus-circle-dotted" aria-hidden="true"></i> See more
+                    </button>
+                </div>
+
+                <div id="olderExperience" class="collapse row justify-content-evenly g-4 mt-3">
+                    {% for more_exp in data.more_experience %}
+                        <div class="col-11 col-sm-9 col-md-6 col-lg-5 col-xxl-4">
+                            <div class="portfolio-card card-green p-4 h-100 d-flex flex-column justify-content-between"
+                                data-animate="animate__animated animate__fadeInUp animate__slower" style="animation-delay: {{ loop.index0 * 0.85 }}s;">
+                                <div>
+                                    {% if more_exp.company %}
+                                        <div class="d-flex align-items-start mb-2">
+                                            <span class="mono text-green small">{{ more_exp.company }}</span>
+                                        </div>
+                                    {% endif %}
+
+                                    <h4 class="fw-bold mb-3">{{ more_exp.title }}</h4>
+                                    <p class="texts mb-3">{{ more_exp.summary }}</p>
+
+                                    <div class="impact-box mb-3">
+                                        <strong class="text-green">Key Impact:</strong> {{ more_exp.impact }}
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="py-3">
+                                        {% for tech in more_exp.stack %}
+                                            <span class="tech-badge mono">{{ tech }}</span>
+                                        {% endfor %}
+                                    </div>
+
+                                    <div class="d-flex justify-content-between gap-3 mt-2 border-top border-secondary border-opacity-25" style="font-size: 14px;">
+                                        <div>
+                                            {% if more_exp.github_url %}
+                                                <a href="{{ more_exp.github_url }}" target="_blank" class="text-decoration-none text-light small">
+                                                    <i class="bi bi-github me-1 text-purple"></i> Source Code
+                                                </a>
+                                            {% endif %}
+
+                                            {% if more_exp.live_url %}
+                                                <a href="{{ more_exp.live_url }}" target="_blank" class="text-decoration-none ms-1 text-light small">
+                                                    <i class="bi bi-box-arrow-up-right me-1 text-green"></i> Live Demo
+                                                </a>
+                                            {% endif %}
+                                        </div>
+
+                                        {% if more_exp.period %}
+                                            <div class="text-end">
+                                                <span class="texts small">{{ more_exp.period }}</span>
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Projects -->
+        <section id="projects" class="py-4 section-divider">
+            <div class="container-section">
+                <h3 class="fw-bold text-blue mb-3" data-animate="animate__animated animate__fadeIn animate__delay-1s animate__slower">
+                    <i class="bi bi-layers me-2"></i>Earlier Projects &amp; Full-Stack Foundation
+
+                    <div class="mt-2 fw-light" style="color: #495057; font-size: 13px;">
+                        <i class="bi bi-asterisk"></i> hover the card to flip it</div>
+                </h3>
+
+                <div class="row justify-content-center g-3 mt-4">
+                    {% for project in data.projects %}
+                        <div class="col-6 col-md-5 col-lg-4 col-xxl-3 p-2">
+                            <div class="card-container">
+                                <div class="card-inner">
+                                    <!-- PROJECT CARD FRONT SIDE -->
+                                    <div class="front-card project-card p-3 h-100 text-center" data-animate="animate__animated animate__fadeInUp animate__slower"
+                                        style="animation-delay: {{ loop.index0 * 0.75 }}s;">
+                                        <img src="{{ url_for('static', path='/images/'~ project.icon ) }}" width="145" height="145" alt="Flutter">
+
+                                        <h5 class="fw-bold text-light py-4">{{ project.role }}</h5>
+                                        <small class="mono text-green">{{ project.languages }}</small>
+                                    </div>
+
+                                    <!-- PROJECT CARD BACK SIDE -->
+                                    <div class="back-card project-card p-3 d-flex flex-column justify-content-between">
+                                        <div class="text-center h-100" style="overflow-y: scroll;">
+                                            <div class="fw-bold text-light fs-5 py-2">Project Description</div>
+                                            <p class="texts mb-0 lh-lg">{{ project.detail }}</p>
+                                        </div>
+
+                                        {% if project.status %}
+                                            <small class="text-center text-info fw-bolder">{{ project.status }}</small>
+                                        {% endif %}
+                                        <div class="d-flex justify-content-center mt-4">
+                                            <a href="{{ project.git_link }}" class="view-github" target="_blank" rel="view-more" aria-label="Visit on Github">
+                                                <i class="bi bi-github"></i> Visit Github
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Resume & Cover Letter links -->
+        <section id="files" class="download-section py-5">
+            <div class="container py-3">
+                <div class="row d-flex text-center">
+                    <h1 class="display-4 fw-bold py-3 text-gradient" data-animate="animate__animated animate__flash animate__delay-1s animate__repeat-2 animate__slow">
+                        Download Files
+                    </h1> <br>
+
+                    <div class="col-12 d-flex justify-content-center">
+                        <p class="texts text-center files-text" data-animate="animate__animated animate__fadeInDown animate__delay-1s animate__slower">
+                            Dear headhunters, HR progessionals, or company owners interested. <br>
+                            Please download and review my resume and conver letter. <br>
+                            If you have any questions, feel free to
+                            <a href="#" id="openContactModal2" class="contact-link">contact</a> me.
+                        </p>
+                    </div>
+
+                    <div class="col py-4">
+                        <a class="btn btn-sm btn-outline-blue btn-resume ms-lg-2" data-animate="animate__animated animate__fadeInLeft animate__delay-1s animate__slow"
+                            href="{{ url_for('static', path='/assets/celio_resume.pdf') }}" target="_blank">
+                            <i class="bi bi-file-earmark-arrow-down me-1 fs-5"></i> Resume
+                        </a>
+
+                        <a class="btn btn-sm btn-outline-orange ms-4" data-animate="animate__animated animate__fadeInRight animate__delay-1s animate__slow"
+                            href="{{ url_for('static', path='/assets/celio_cover.pdf') }}" target="_blank">
+                            <i class="bi bi-file-earmark-richtext me-1 fs-5"></i> Cover Letter
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Skills -->
+        <section id="skills" class="text-center py-4">
+            <div class="container-section">
+                <div class="col-12 text-center mb-4">
+                    <h2 class="fw-bold text-green" data-animate="animate__animated animate__fadeInDown animate__delay-1s animate__slower">
+                        <i class="bi bi-tools fs-2"></i> Programming Languages, Frameworks & Tools
+                    </h2>
+                    <div data-animate="animate__animated animate__fadeInDown animate__delay-2s animate__slow">
+                       <span class="texts small">These are languages, tools, and frameworks I have been using and I'm comfortable working with</span>
+                    </div>
+                </div>
+            </div>
+
+            <div data-animate="animate__animated animate__fadeIn animate__delay-3s animate__slow">
+                <a href="#" class="see-all-skills" id="openSkillsModal">
+                    <i class="bi bi-grid-3x3-gap me-1 fs-6"></i> See all skills &amp; experience
+                </a>
+            </div>
+
+            <div class="skills-navbar" data-animate="animate__animated animate__zoomIn animate__delay-2s animate__slow">
+                <nav aria-label="Skills Navigation">
+                    <ul class="nav-list">
+                        <li class="d-none d-sm-block">
+                            <a href="#all" class="nav-btn active" data-filter="all">All</a>
+                        </li>
+                        <li>
+                            <a href="#tools" class="nav-btn" data-filter="tools">
+                                Tools <span class="total-skill">{{ data.skills.get('tools', []) | length }}</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#languages" class="nav-btn" data-filter="programming">
+                                Coding <span class="total-skill">{{ data.skills.get('programming', []) | length }}</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#frameworks" class="nav-btn" data-filter="frameworks">
+                                Frameworks <span class="total-skill">{{ data.skills.get('frameworks', []) | length }}</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#apis" class="nav-btn" data-filter="apis">
+                                APIs <span class="total-skill">{{ data.skills.get('apis', []) | length }}</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#ais" class="nav-btn" data-filter="ais">
+                                AIs <span class="total-skill">{{ data.skills.get('ais', []) | length }}</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="bubbles-cluster">
+                {% for categ, items in data.skills.items() %}
+                    {% for skill in items %}
+                        {% set years = skill.experience | int %}
+                        {% set size_class = 'bubble-xl' if years >= 6 else ('bubble-lg' if years >= 4 else ('bubble-md' if years >= 3 else 'bubble-sm')) %}
+
+                        <div class="skill-bubble {{ size_class }}" data-category="{{ categ.lower() }}">
+                            <img src="{{ url_for('static', path='images/skills-img/' ~ skill.image) }}"
+                                onerror="this.onerror=null; this.src='{{ url_for('static', path='images/skills-img/default.png') }}';"
+                                class="skill-icon" alt="{{ skill.name }}">
+
+                            <div class="bubble-info">
+                                <span class="bubble-name">{{ skill.name }}</span>
+                                <span class="bubble-exp">{{ skill.experience }} {{ 'yr' if skill.experience | int == 1 else 'yrs' }}</span>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% endfor %}
+
+                <div class="inset-clow-btn">
+                    <button type="button" id="pauseBubblesBtn" class="skill-pill-card contacts-pill text-light"
+                        aria-pressed="false" aria-label="Pause floating skill bubbles" title="Pause animation">
+                        <i class="bi bi-pause-fill" aria-hidden="true"></i> Pause
+                    </button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- footer section -->
+        <footer class="site-footer">
+            <div class="footer-glow-line"></div>
+
+            <div class="footer-container">
+                <div class="footer-brand">
+                    <div>
+                        <a href="http://127.0.0.1:8000/" class="text-gradient signature signature-color text-decoration-none"
+                            data-animate="animate__animated animate__fadeInUp animate__delay-1s animate__slow">
+                            {{ data.name }}
+                        </a>
+                    </div>
+
+                    <p class="footer-tagline fw-light">Building clean, fast, scalable, and reliable software experiences.</p>
+
+                    <div class="footer-status">
+                        <span class="status-dot"></span>
+                        <span>Open to new opportunities</span>
+                    </div>
+
+                    <a href="#" class="back_top_md back-to-top">Back to top <i class="bi bi-arrow-up"></i></a>
+                </div>
+
+                <div class="footer-links-group">
+                    <div class="footer-col">
+                        <h4>Navigation</h4>
+                        <ul class="text-start texts fw-light">
+                            <li><a href="#education">Education</a></li>
+                            <li><a href="#about">My Journey</a></li>
+                            <li><a href="#experience">Experiences</a></li>
+                            <li><a href="#projects">Projects</a></li>
+                            <li><a href="#skills">Skills</a></li>
+                            <li><a href="#files">Resume & Cover Letter</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-col">
+                        <h4>Connect</h4>
+                        <div class="footer-socials">
+                            <a href="{{ data.github }}" class="github" target="_blank" rel="noopener" aria-label="GitHub">
+                                <i class="bi bi-github"></i>
+                            </a>
+
+                            <a href="{{ data.linkedin }}" class="linkdin" target="_blank" rel="noopener" aria-label="LinkedIn">
+                                <i class="bi bi-linkedin"></i>
+                            </a>
+                        </div>
+
+                        <div class="footer-socials mt-3">
+                            <a href="#" class="contact" rel="noopener" aria-label="Contact">
+                                <i class="bi bi-send"></i>
+                            </a>
+
+                            <a href="{{ data.email }}" class="email" rel="noopener" aria-label="Email">
+                                <i class="bi bi-envelope"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom text-center">
+                <p class="texts fw-light">
+                    &copy; 2026 Built by {{ data.name.split(' ')[0] }} with
+                    <span class="text-light">Python</span> &amp; <span class="text-light">FastAPI</span>.
+                </p>
+                <a href="#" class="back-to-top">Back to top <i class="bi bi-arrow-up"></i></a>
+            </div>
+        </footer>
+
+
+        <!-- Modal to list all Skills -->
+        <div class="skills-modal-backdrop" id="skillsModal">
+            <div class="skills-modal-card" role="dialog" aria-modal="true">
+                <div class="skills-modal-header">
+                    <div class="col-11 text-center">
+                        <h5 class="text-gradient mb-0 fw-bold"
+                            data-modal-animate="animate__animated animate__flipInX animate__delay-1s animate__slow">
+                            Technical Skills
+                        </h5>
+                        <small class="texts">Categorized overview with years of hands-on experience</small>
+                    </div>
+
+                    <a href="#" class="skills-modal-close" data-close-modal aria-label="Close modal">
+                        <i class="bi bi-x-lg fs-5 fw-bold"></i>
+                    </a>
+                </div>
+
+                <div class="skills-modal-body">
+                    {% for categ, items in data.skills.items() %}
+                        <div class="skills-modal-group">
+                            <small class="text-green text-uppercase fw-light py-2">{{ categ }}</small>
+
+                            <div class="skills-modal-grid">
+                                {% for skill in items %}
+                                    <div class="skill-pill-card">
+                                        <img src="{{ url_for('static', path='images/skills-img/' ~ skill.image) }}"
+                                             onerror="this.onerror=null; this.src='{{ url_for('static', path='images/skills-img/default.png') }}';"
+                                             alt="{{ skill.name }}">
+                                        <span class="skill-pill-name">{{ skill.name }}</span>
+                                        <span class="skill-pill-exp">{{ skill.experience }} {{ 'yr' if skill.experience | int == 1 else 'yrs' }}</span>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Modal Contact Form -->
+        <div class="skills-modal-backdrop" id="contactModal" aria-hidden="true">
+            <div class="skills-modal-card contact-modal-card" role="dialog" aria-modal="true">
+                <div class="skills-modal-header">
+                    <div class="col-11 text-center">
+                        <h5 id="contactModalTitle" class="text-gradient mb-0 fw-bold"
+                            data-modal-animate="animate__animated animate__flipInX animate__delay-1s animate__slow">
+                            Get In Touch
+                        </h5>
+                        <small class="texts">Have a project or role in mind? Send a message directly.</small>
+                    </div>
+
+                    <a href="#" class="skills-modal-close" data-close-modal aria-label="Close modal">
+                        <i class="bi bi-x-lg fs-5 fw-bold"></i>
+                    </a>
+                </div>
+
+                <div class="skills-modal-body">
+                    <div class="contactFormWrapper" class="position-relative">
+                        <!-- Contact Form -->
+                        <form id="contactForm" class="contact-modal-form">
+                            <div id="alerts" class="alert alert-success d-none alert-dismissible fade show" role="alert"
+                                data-modal-animate="animate__animated animate__fadeInDown animate__slow">
+                                <span id="alertMessage"></span>
+                            </div>
+
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="contact-label required" for="contactName">Name</label>
+                                    <input type="text" id="contactName" name="name" class="contact-input"
+                                     maxlength="50" placeholder="Your name" required>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="contact-label" for="contactCompany">Company</label>
+                                    <input type="text" id="contactCompany" name="company" class="contact-input"
+                                    maxlength="70" placeholder="Company name">
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="contact-label required" for="contactEmail">Email</label>
+                                    <input type="email" id="contactEmail" name="email" class="contact-input"
+                                    max="100" placeholder="you@example.com" required>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="contact-label" for="contactPhone">Phone</label>
+                                    <input type="tel" id="contactPhone" name="phone" class="contact-input" placeholder="(555) 123-4567" maxlength="14" inputmode="numeric">
+                                </div>
+
+                                <div class="col-12">
+                                    <label class="contact-label" for="contactSubject">Subject</label>
+                                    <div class="select-wrapper">
+                                        <select id="contactSubject" name="subject" class="contact-input contact-select" required>
+                                            <option value="" disabled selected>Select a subject...</option>
+                                            <option value="Job Opportunity">Job Opportunity</option>
+                                            <option value="Freelancer">Freelancer</option>
+                                            <option value="Web Consultancy">Web Consultancy</option>
+                                            <option value="Other">Other</option>
+                                        </select>
+                                        <i class="bi bi-chevron-down select-arrow" aria-hidden="true"></i>
+                                    </div>
+                                </div>
+
+                                <div class="col-12">
+                                    <label class="contact-label required" for="contactMessage">Message</label>
+                                    <textarea id="contactMessage" name="message" rows="9" class="contact-input"
+                                     maxlength="3000" placeholder="Tell me about your project or opportunity..." required></textarea>
+                                </div>
+                                <span class="col-12 d-none text-center contact-error" data-animate="animate__animated animate__fadeInDown animate__slow"></span>
+
+                                <div class="col-12 d-flex justify-content-around">
+                                    <div class="d-flex gap-2">
+                                        <a href="https://github.com" target="_blank" rel="noopener"
+                                            class="skill-pill-card contacts-pill">
+                                            <i class="bi bi-github text-purple"></i>
+                                            <span class="skill-pill-name">GitHub</span>
+                                        </a>
+
+                                        <a href="https://linkedin.com" target="_blank" rel="noopener"
+                                            class="skill-pill-card contacts-pill">
+                                            <i class="bi bi-linkedin text-blue"></i>
+                                            <span class="skill-pill-name">LinkedIn</span>
+                                        </a>
+                                    </div>
+
+                                    <button id="send-message" type="submit" class="btn btn-outline-orange">
+                                        <i class="bi bi-send-fill me-1"></i> Send
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+
+                        <!-- Confirmation card overlary contact form -->
+                        <div id="contactSuccessCard" class="contact-success-card d-none">
+                            <div class="success-icon-ring mb-3" data-modal-animate="animate__animated animate__zoomIn animate__delay-1s animate__slower">
+                                <i class="bi bi-check-lg"></i>
+                            </div>
+
+                            <h2 class="text-emerald fw-bold mb-2" data-modal-animate="animate__animated animate__fadeInUp animate__delay-1s animate__slower">
+                                Message sent
+                            </h2>
+
+                            <span class="text-light-muted mb-1">
+                                Thank you for reaching out! I appreciate your time to message me. I'll reply back to you soon.
+                            </span>
+                            <i class="text-end signature text-light fw-lighter" data-modal-animate="animate__animated animate__fadeInUp animate__delay-1s animate__slower">
+                                Célio Kelly
+                            </i>
+
+                            <div class="col">
+                                <a href="#" id="closeSuccessCard" class="btn btn-outline-orange close-modal px-4" data-close-modal aria-label="Close modal">
+                                    <i class="bi bi-backspace-reverse-fill"></i> Close
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="{{ url_for('static', path='/scripts/bootstrap.min.js') }}"></script>
+    <script src="{{ url_for('static', path='/scripts/bubbles_skills.js') }}"></script>
+    <script src="{{ url_for('static', path='/scripts/manage_modal.js') }}"></script>
+    <script src="{{ url_for('static', path='/scripts/navbar_active.js') }}"></script>
+    <script src="{{ url_for('static', path='/scripts/navbar_click_behave.js') }}"></script>
+    <script src="{{ url_for('static', path='/scripts/typing_effect.js') }}"></script>
+    <script src="{{ url_for('static', path='/scripts/css_animation.js') }}"></script>
+    <script src="{{ url_for('static', path='/scripts/input_validate.js') }}"></script>
+    <script src="{{ url_for('static', path='/scripts/manage_contact.js') }}"></script>
+</html>

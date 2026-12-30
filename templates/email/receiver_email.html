@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Message from Celio's Portfolio</title>
+    </head>
+
+    <style>
+        body{
+            margin:0;
+            padding:0;
+            font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            color:#e2e8f0;
+        }
+
+        .green-text{ color: #10b981; }
+        .msg-header{
+            margin:15px 0 12px;
+            font-size:24px;
+            font-weight:700;
+            color:#ffffff;
+        }
+
+        .header-subject{
+            display:inline-block;
+            padding:5px 15px;
+            border-radius:999px;
+            background-color:rgba(251,86,7,0.18);
+            color:#fe7f2d;
+            font-size:12px;
+            font-weight:700;
+            letter-spacing:0.5px;
+            text-transform:uppercase;
+            box-shadow: 0 0 24px rgba(16, 185, 129, 0.28);
+        }
+
+        .msg-label-content{
+            width: 75px;
+            font-size:13px;
+            color:#94a3b8;
+        }
+
+        .msg-content{
+            font-size: 14.5px;
+            line-height: 2.7rem;
+            letter-spacing: .08rem;
+            text-decoration: none;
+        }
+
+        .text-msg-label{
+            margin:0 0 8px;
+            font-size:17px;
+            font-weight:500;
+            letter-spacing:0.6px;
+            color:#94a3b8;
+        }
+
+        .text-msg{
+            background-color:#09131f;
+            border-left:3px solid #fb5607;
+            border-radius:8px;
+            padding:16px;
+            font-size: 14.5px;
+            line-height: 1.6rem;
+            letter-spacing: .06rem;
+            text-align: justify;
+            white-space:pre-line;
+        }
+
+        .table-header-body{
+            padding:25px 32px;
+            background:linear-gradient(135deg, #0f2338 0%, #09131f 100%);
+            color: #09131f;
+        }
+
+        .outer-table{
+            background-color:#060c14;
+            padding:155px 16px;
+        }
+
+        .in-table{
+            max-width:600px;
+            width:100%;
+            background-color:#0b1623;
+            border:1px solid rgba(16,185,129,0.3);
+            border-radius:16px;
+            overflow:hidden;
+        }
+
+        .msg-details-box{
+            background-color:#09131f;
+            border:2px solid rgba(255,255,255,0.08);
+            border-radius:12px;
+            padding:19px;
+        }
+
+        .glow-line {
+            height: 1px;
+            max-width: 1500px;
+            margin: 0 auto 1rem;
+            background: linear-gradient(
+                90deg,transparent 0%,
+                rgba(11, 197, 33, 0.8) 35%,
+                rgba(0, 199, 255, 1) 65%, transparent 100%
+            );
+            color: rgba(11, 197, 33, 0.8);
+            color: rgba(0, 199, 255, 1);
+        }
+
+        .reply-btn{
+            display:inline-block;
+            padding:8px 27px;
+            color:#000000;
+            font-size:15px;
+            font-weight:800;
+            text-decoration:none;
+            border-radius:999px;
+            transition: .5s ease-in-out;
+            background:linear-gradient(
+                145deg,
+                rgba(11, 197, 33, 0.8) 0%,
+                rgba(0, 199, 255, 1) 100%
+            );
+        }
+
+        .reply-btn:hover{
+            color: #ffffff;
+            box-shadow: 0 7px 24px rgba(248, 212, 154, 0.29);
+        }
+
+        .reply-btn .icon {
+            display: inline-block;
+            font-size: 27px;
+            font-style: normal;
+            vertical-align:middle;
+            margin: -3px 0 3px;
+        }
+    </style>
+
+    <body style="background: linear-gradient(180deg, #060c14 0%, #060c14 100%); background-color: #060c14;">
+        <table class="outer-table" width="100%" cellpadding="0" cellspacing="0">
+            <tr>
+                <td align="center">
+                    <table class="in-table" width="600" cellpadding="0" cellspacing="0">
+                        <!-- Header -->
+                        <tr>
+                            <td class="table-header-body">
+                                <h1 class="msg-header">
+                                    Message from <span class="green-text">{{ name }}</span>
+                                </h1>
+
+                                <span class="header-subject">{{ subject }}</span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <div class="glow-line"></div>
+                            </td>
+                        </tr>
+
+                        <!-- Sender Details -->
+                        <tr>
+                            <td style="padding:0 32px 38px;">
+                                <table class="msg-details-box" width="100%" cellpadding="0" cellspacing="0">
+                                    <tr>
+                                        <td class="msg-label-content">Name:</td>
+                                        <td class="msg-content">{{ name }}</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td class="msg-label-content">Company:</td>
+                                        <td class="msg-content">{{ company or 'Not provided' }}</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td class="msg-label-content">Email:</td>
+                                        <td class="msg-content">
+                                            <a href="mailto:{{ email }}" class="green-text msg-content">{{ email }}</a>
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td class="msg-label-content">Phone:</td>
+                                        <td class="msg-content">{{ phone or 'Not provided' }}</td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+
+                        <!-- Message Body -->
+                        <tr>
+                            <td style="padding:16px 32px 28px;">
+                                <p class="text-msg-label">Message</p>
+                                <div class="text-msg">{{ message }}</div>
+                            </td>
+                        </tr>
+
+                        <!-- Reply CTA & Footer -->
+                        <tr>
+                            <td style="padding:0 32px 28px;" align="center">
+                                <a href="mailto:{{ email }}?subject=Re: {{ subject }}" class="reply-btn">
+                                    <i class="icon">&#9993;</i> Reply to {{ name.split(' ')[0] }}
+                                </a>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+    </body>
+</html>

@@ -1,0 +1,1470 @@
+:root {
+  --bg-black: #06090e;
+  --bg-card: #0d131d;
+  --bg-card-hover: #121b29;
+  --accent-green: #70e000;
+  --accent-purple: #7209b7;
+  --accent-orange: #fb5607;
+  --accent-blue: #1e96fc;
+  --accent-light_gray: #91a2b1;
+  --accent-white: #f1f5f9;
+  --border-subtle: rgba(56, 189, 248, 0.16);
+}
+
+/* Elements waiting to enter the viewport */
+[data-animate] { opacity: 0; }
+[data-modal-animate] { opacity: 0; }
+
+/* Revealed once IntersectionObserver adds Animate.css classes */
+[data-animate].animate__animated { opacity: 1; }
+[data-modal-animate].animate__animated { opacity: 1; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    background-color: var(--bg-black);
+    color: var(--accent-white);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.65;
+    background-image:
+      radial-gradient(ellipse 80% 45% at 20% 0%, rgba(16, 185, 129, 0.16), transparent 70%),
+      radial-gradient(ellipse 75% 40% at 85% 5%, rgba(59, 130, 246, 0.16), transparent 70%),
+      radial-gradient(ellipse 80% 45% at 80% 100%, rgba(16, 185, 129, 0.14), transparent 70%),
+      radial-gradient(ellipse 75% 40% at 15% 95%, rgba(59, 130, 246, 0.15), transparent 70%);
+    background-repeat: no-repeat;
+}
+
+.container-section{
+    margin-top: 4rem !important;
+    padding-right: 55px !important;
+    padding-left: 55px !important;
+}
+
+
+/* Gradient Text & Accents */
+.text-gradient {
+    font-size: 3.1rem !important;
+    background: linear-gradient(135deg, var(--accent-green) 0%, var(--accent-blue) 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.text-role{
+    font-size: 3.1rem !important;
+    background: linear-gradient(135deg, var(--accent-orange) 0%, var(--accent-purple) 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.cursor {
+    animation: blink 0.8s infinite;
+    font-weight: 200;
+    margin-left: -14px;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.hero-text{
+    font-family: "Raleway", sans-serif;
+    font-size: 18.6px;
+    line-height: 35px;
+    color: var(--accent-light_gray);
+}
+
+.texts{
+    font-family: "Raleway", sans-serif;
+    color: var(--accent-light_gray);
+    text-align: justify;
+    letter-spacing: .7px;
+}
+
+.contact-link{
+    color: var(--accent-green);
+    font-weight: 700;
+    text-decoration: none;
+}
+.contact-link:hover{ color: var(--accent-light_gray); }
+
+code, .mono { font-family: 'JetBrains Mono', monospace; }
+.text-green { color: var(--accent-green); }
+.text-blue { color: var(--accent-blue); }
+.text-purple { color: var(--accent-purple);}
+
+/* Navbar top menu */
+.navbar-custom {
+    height: 75px;
+    background-color: rgba(6, 9, 14, 0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.nav-link {
+  color: var(--accent-light_gray) !important;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover { color: var(--accent-blue) !important; }
+
+/* making the humburger menu */
+.hamburger-box {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 22px;
+    height: 19px;
+}
+
+.hamburger-line {
+    display: block;
+    width: 100%;
+    height: .9px;
+    border-radius: 2px;
+    background-color: #f8fafc;
+    transform-origin: center;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+        opacity 0.2s ease,
+        background-color 0.25s ease;
+}
+
+.navbar-toggler[aria-expanded="true"] .hamburger-line:nth-child(1),
+.navbar-toggler.active .hamburger-line:nth-child(1),
+.menu-toggle.active .hamburger-line:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+    background-color: #70e000;
+}
+
+.navbar-toggler[aria-expanded="true"] .hamburger-line:nth-child(2),
+.navbar-toggler.active .hamburger-line:nth-child(2),
+.menu-toggle.active .hamburger-line:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+}
+
+.navbar-toggler[aria-expanded="true"] .hamburger-line:nth-child(3),
+.navbar-toggler.active .hamburger-line:nth-child(3),
+.menu-toggle.active .hamburger-line:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
+    background-color: #1e96fc;
+}
+
+/* Keep the glowing border active while the menu is open */
+.navbar-toggler[aria-expanded="true"]::before,
+.navbar-toggler.active::before, .menu-toggle.active::before {
+    opacity: 1;
+    animation: spin-border 2.2s linear infinite;
+}
+
+.navbar-nav .nav-link {
+  position: relative;
+  color: #94a3b8;
+  transition: color 0.25s ease;
+}
+
+.navbar-nav .nav-link.active {
+    font-weight: bold;
+    color: #f8fafc !important;
+}
+
+/* Glowing green-to-blue underline under the active link */
+.navbar-nav .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0.5rem;
+    right: 0.5rem;
+    bottom: 2px;
+    height: 2px;
+    width: 80%;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #70e000, #3b82f6);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.25s ease;
+}
+
+.navbar-nav .nav-link.active::after { transform: scaleX(1); }
+
+@property --border-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.navbar-toggler, .menu-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 0.65rem;
+  border-radius: 10px;
+  background: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f8fafc;
+  cursor: pointer;
+  z-index: 1;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.25s ease;
+}
+
+/* Outer animated gradient ring */
+.navbar-toggler::before, .menu-toggle::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 12px;
+  padding: 2px;
+  background: conic-gradient(
+    from var(--border-angle),
+    transparent 20%,
+    #70e000 45%,
+    #1e96fc 75%,
+    transparent 95%
+  );
+  /* Masks out the center so only the 2px perimeter ring is visible */
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+/* Activate sweeping border & soft glow on hover/focus */
+.navbar-toggler:hover,
+.navbar-toggler:focus-visible,
+.menu-toggle:hover,
+.menu-toggle:focus-visible {
+  border-color: transparent;
+  box-shadow: 0 0 16px rgba(16, 185, 129, 0.25), 0 0 24px rgba(59, 130, 246, 0.2);
+}
+
+.navbar-toggler:hover::before,
+.navbar-toggler:focus-visible::before,
+.menu-toggle:hover::before,
+.menu-toggle:focus-visible::before {
+    opacity: 1;
+    animation: spin-border 2.2s linear infinite;
+}
+
+.navbar-toggler:focus {
+    box-shadow: 0 0 16px rgba(16, 185, 129, 0.25), 0 0 24px
+    rgba(59, 130, 246, 0.2);
+}
+
+/* Adding effect and color hover to Name Signature in Navbar menu*/
+.signature-wrapper {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.45rem;
+}
+
+.signature {
+    display: inline-block;
+    font-family: "Waterfall", cursive;
+    font-size: 3.4rem;
+    text-decoration: none;
+    opacity: 0;
+    visibility: hidden;
+    animation: signatureCascade 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.signature-color {
+    font-style: normal;
+    padding: 0 0.35rem;
+    margin: 0 -0.35rem;
+    background: linear-gradient(90deg, #70e000 0%, #3b82f5 50%, #ffffff 50%, #ffffff 100%);
+    filter: drop-shadow(0 0 0px rgba(112, 224, 0, 0)) drop-shadow(0 0 0px rgba(59, 130, 246, 0));
+    background-size: 400% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    transition: background-position 2.5s ease-out, filter 0.6s ease;
+}
+
+.signature-first { animation-delay: 0.6s; }
+.signature-second { animation-delay: 1.9s; }
+.signature-first.signature-color { background-position: 66.66% 0; }
+.signature-second.signature-color { background-position: 100% 0; }
+.signature-wrapper:hover .signature-first.signature-color { background-position: 0% 0; }
+.signature-wrapper:hover .signature-second.signature-color { background-position: 33.33% 0; }
+
+.signature-wrapper:hover .signature-color {
+    filter:
+        drop-shadow(0 0 2px rgba(112, 224, 0, 0.55))
+        drop-shadow(0 0 6px rgba(112, 224, 0, 0.65))
+        drop-shadow(0 0 14px rgba(59, 130, 246, 0.55))
+        drop-shadow(0 0 28px rgba(59, 130, 246, 0.65));
+}
+
+@keyframes signatureCascade {
+  0% {
+      opacity: 0;
+      visibility: visible;
+      transform: translateY(48px);
+  }
+  100% {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+  }
+}
+
+
+/* Sills Navbar menu */
+.nav-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem 0.55rem;
+    align-items: center;
+    justify-content: center;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: fit-content;
+    width: 100%;
+}
+
+@keyframes spin-border {
+  to {  --border-angle: 360deg; }
+}
+
+/* Buttons */
+.btn{
+    font-weight: 700;
+    padding: 0.65rem 1.4rem;
+    border-radius: 999px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-accent {
+    background: linear-gradient(135deg, var(--accent-green) 0%, var(--accent-blue) 100%);
+    color: #04070b;
+    border: none;
+}
+
+.btn-accent:hover {
+    color: #04070b;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(16, 185, 129, 0.28);
+}
+
+.btn-outline-purple {
+    border: 1px solid var(--accent-purple);
+    color: var(--accent-purple);
+}
+
+.btn-outline-purple:hover {
+    background-color: var(--accent-purple);
+    color: #ffffff;
+}
+
+.btn-outline-blue {
+    border: 1px solid var(--accent-blue);
+    color: var(--accent-blue);
+}
+
+.btn-outline-blue:hover {
+  background-color: var(--accent-blue);
+  color: #ffffff;
+}
+
+.btn-resume:hover{ box-shadow: 0 7px 24px rgba(136, 211, 247, 0.49); }
+
+.btn-outline-orange {
+  border: 1px solid var(--accent-orange);
+  color: var(--accent-orange);
+}
+
+.btn-outline-orange:hover {
+  background-color: var(--accent-orange);
+  color: #ffffff;
+  box-shadow: 0 7px 24px rgba(248, 212, 154, 0.49);
+}
+
+/* Add effect on hover btn contact submit */
+.btn i{
+    font-size: 1.1rem;
+    display: inline-block;
+    will-change: transform, opacity;
+}
+.btn:hover i{
+    transform: translateY(-2px);
+    animation: planeFlyAway 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Hero Glow */
+.hero-section {
+  padding-top: 6.5rem !important;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(16, 185, 129, 0.11), transparent 40%),
+    radial-gradient(circle at 85% 30%, rgba(56, 189, 248, 0.11), transparent 40%);
+}
+
+.hero-portrait-wrap { position: relative; }
+
+.hero-portrait-wrap::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 10%;
+    width: 80%;
+    height: 120px;
+    background: radial-gradient(ellipse at center, rgba(16, 185, 129, 0.22) 0%, transparent 70%);
+    filter: blur(20px);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.hero-portrait {
+    height: 895px;
+    width: auto;
+    max-width: none;
+    object-fit: contain;
+
+    /* 1. Slow fade-in entrance */
+    opacity: 0;
+    animation: slowPortraitFade 3.4s ease-out forwards;
+
+    /* 2. Smoky bottom fade so the cut-off edge blends seamlessly */
+    -webkit-mask-image: linear-gradient(to bottom, black 72%, rgba(0, 0, 0, 0.5) 88%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 72%, rgba(0, 0, 0, 0.5) 88%, transparent 100%);
+}
+
+@keyframes slowPortraitFade {
+    0% {
+        opacity: 0;
+        transform: translateY(28px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.download-section{
+    background:
+      radial-gradient(circle at 75% 50%, rgba(16, 185, 129, 0.11), transparent 35%),
+      radial-gradient(circle at 35% 55%, rgba(56, 189, 248, 0.11), transparent 50%);
+}
+
+#files{
+    background-image: url('../images/resume-coverletter.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.files-text{
+    background-color: rgba(85, 85, 85, 0.39);
+    color: #ffffff;
+    padding: 17px 20px;
+    border-radius: 8px;
+}
+
+#education{
+    background-image: url('../images/education-background.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+/* Cards */
+.card-highlights{
+    border: .4px solid #01497c;
+    border-radius: 0.85rem;
+    padding: 1rem;
+    box-shadow: 0 8px 24px rgba(16, 185, 129, 0.28);
+}
+
+.card-highlights-title {
+    font-size: 2.4rem !important;
+    background: linear-gradient(135deg, var(--accent-green) 0%, var(--accent-blue) 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.portfolio-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.85rem;
+  transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.portfolio-card:hover {
+  transform: translateY(-4px);
+  background-color: var(--bg-card-hover);
+  border-color: rgba(27, 109, 144, 0.74);
+  box-shadow: 0 7px 24px rgba(2, 106, 148, 0.42);
+}
+
+.project-card {
+  background-color: var(--bg-card);
+  border-radius: 0.85rem;
+  transition: background-color .85s, box-shadow .99s;
+}
+
+.card-container:hover .project-card {
+  background-color: var(--bg-card-hover);
+  box-shadow:
+    3px 0 6px 3px rgba(16, 185, 129, .34),
+    0 3px 10px 8px rgba(2, 106, 148, .33);
+}
+
+/* Sets the sizing context within the column layout */
+.card-container {
+    perspective: 1000px;
+    height: 380px;
+    width: 100%;
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+}
+
+.card-container:hover .card-inner { transform: rotateY(180deg); }
+
+/* Forces both faces to stack identically on top of each other */
+.front-card, .back-card {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    margin: 0 !important;
+}
+
+.back-card { transform: rotateY(180deg); }
+
+.view-github {
+    text-decoration: none;
+    border-radius: 8px;
+    border: 1px solid #7678ed;
+    color: #7678ed;
+    background: rgba(30, 46, 64, 0.6);
+    font-size: 14px;
+    transition: all 0.2s ease;
+    padding: 4px 17px;
+}
+.view-github:hover {
+    border: 1px solid #390099;
+    color: #390099;
+    background-color: #f8f9fa;
+}
+
+.impact-box {
+  background-color: rgba(16, 185, 129, 0.08);
+  border-left: 3px solid var(--accent-green);
+  padding: 0.75rem 1rem;
+  border-radius: 0 0.4rem 0.4rem 0;
+  font-size: 0.92rem;
+}
+
+/* Tech Badges */
+.tech-badge {
+  background-color: rgba(56, 189, 248, 0.1);
+  color: var(--accent-blue);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  font-size: 0.70rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  display: inline-block;
+  margin: 0.2rem 0.2rem 0.2rem 0;
+}
+
+.section-divider { border-top: 1px solid var(--border-subtle); }
+
+
+/* Footer Layout & Theme */
+.site-footer {
+    padding: 0 1.5rem 2.5rem;
+    background: rgba(11, 15, 23, 0.45);
+    backdrop-filter: blur(8px);
+    color: #94a3b8;
+}
+
+/* Subtle Green-to-Blue Gradient Top Border */
+.footer-glow-line {
+    height: 1px;
+    max-width: 1100px;
+    margin: 0 auto 3.5rem;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(11, 197, 33, 0.8) 35%,
+        rgba(0, 199, 255, 1) 65%,
+        transparent 100%
+    );
+}
+
+.footer-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2.5rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.accent-dot { color: #70e000; }
+
+.footer-tagline {
+    margin: 0.65rem 0 1.1rem;
+    max-width: 300px;
+    line-height: 1.5;
+    font-family: "Raleway", sans-serif;
+    color: var(--accent-light_gray);
+    letter-spacing: .7px;
+}
+
+.footer-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.82rem;
+    color: #cbd5e1;
+    background: rgba(64, 159, 75, 0.34);
+    border: 1px solid rgba(11, 197, 33, 0.8);
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #10b981;
+    box-shadow: 0 0 8px #70e000;
+}
+
+.footer-links-group {
+    display: flex;
+    gap: 4rem;
+}
+
+.footer-col h4 {
+    color: #f8fafc;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 1rem;
+}
+
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.footer-col ul a {
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 0.92rem;
+    transition: color 0.2s ease;
+}
+
+.footer-col ul a:hover { color: #1e96fc; }
+
+.footer-socials {
+    display: flex;
+    gap: 0.85rem;
+}
+
+.footer-socials a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #6c757d;
+    font-size: 1.1rem;
+    transition: all 0.2s ease;
+}
+
+.github:hover {
+    color: var(--accent-purple);
+    border-color:var(--accent-purple);
+    transform: translateY(-2px);
+}
+.linkdin:hover {
+    color: var(--accent-blue);
+    border-color:var(--accent-blue);
+    transform: translateY(-2px);
+}
+.contact:hover {
+    color: var(--accent-orange);
+    border-color:var(--accent-orange);
+    transform: translateY(-2px);
+}
+.email:hover {
+    color: var(--accent-green);
+    border-color:var(--accent-green);
+    transform: translateY(-2px);
+}
+
+.footer-bottom {
+    width: 100%;
+    margin: 1.5rem auto 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.85rem;
+}
+
+.back-to-top {
+    color: #94a3b8;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    transition: color 0.2s ease;
+}
+.back_top_md{ display: none;}
+.back-to-top:hover { color: #70e000; }
+
+
+.mobile-svg{
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.skills-navbar{
+    display: flex;
+    padding: 15px 0 1px;
+    justify-content: center;
+    position: relative;
+    z-index: 1000 !important;
+}
+
+.nav-btn {
+  display: inline-flex;
+  padding: 0.5rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  justify-content: center;
+  align-content: center;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.74);
+  background: rgba(22, 71, 92, 0.21);
+  backdrop-filter: blur(1.6px);
+  -webkit-backdrop-filter: blur(1.6px);
+  text-decoration: none;
+  border-top-right-radius: 15px;
+  border-bottom-left-radius: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.74);
+  transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out, transform 0.4s ease;
+  position: relative;
+  overflow: visible;
+}
+.nav-btn:hover{
+    color: #FF4D00;
+    border: 1px solid #FF4D00;
+    box-shadow: 0 -10px 15px rgba(248, 212, 154, 0.32);
+    transform: translateY(-8px);
+}
+.nav-btn.active{
+    background-color: #FF4D00;
+    color: #0d1b2a;
+    border: 1px solid #0d1b2a;
+    box-shadow: 0 -10px 15px rgba(248, 212, 154, 0.32);
+    transform: translateY(-8px);
+}
+
+/* badge to show total skills in nav btn */
+.nav-btn .total-skill{
+    position: absolute;
+    top: 0;
+    left: 95%;
+    transform: translate(-62%, -62%);
+    min-width: 23px;
+    height: 23px;
+    border-radius: 50%;
+    border: 1px solid transparent;
+    font-size: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    color: #ffffff;
+
+    /* Darker smoked-navy translucent interior */
+    background: radial-gradient(
+        circle at 15% 20%,
+        rgba(255, 255, 255, 0.06) 0%,
+        rgba(9, 19, 31, 0.85) 55%,
+        rgba(6, 13, 22, 0.95) 100%
+    );
+
+    /* Tight, delicate iridescent rim */
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    box-shadow:
+        inset 0 0 5px rgba(255, 255, 255, 0.12),
+        inset 2px 0 4px rgba(255, 0, 128, 0.18),
+        inset -2px 0 4px rgba(0, 240, 255, 0.18),
+        inset 0 -1.5px 4px rgba(252, 252, 252, 0.22),
+        0 4px 10px rgba(0, 0, 0, 0.35);
+
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+}
+.nav-btn:hover .total-skill, .nav-btn.active .total-skill{
+    transform: translate(-65%, -81%) scale(1.18);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    border-color: rgba(254, 127, 45, 0.35);
+    background: radial-gradient(
+        circle at 15% 20%,
+        rgba(255, 255, 255, 0.1) 0%,
+        rgba(11, 23, 38, 0.9) 60%,
+        rgba(251, 86, 7, 0.12) 100%
+    );
+    box-shadow:
+        inset 0 0 6px rgba(255, 255, 255, 0.22),
+        inset -2.5px 0 5px rgba(0, 240, 255, 0.28),
+        inset 2.5px 0 5px rgba(255, 0, 128, 0.22),
+        inset 0 -2px 5px rgba(254, 127, 45, 0.35),
+        0 6px 14px rgba(0, 0, 0, 0.45);
+}
+
+/* link modal to see all skills in a grid */
+.see-all-skills {
+    color: rgba(255, 255, 255, 0.54);
+    font-size: 0.70rem;
+    letter-spacing: 0.3px;
+    text-decoration: none;
+}
+.see-all-skills:hover { color: #FF4D00; }
+
+
+/*  ============================ Skils Bubbles Styles ============================ */
+.bubbles-cluster {
+    position: relative;
+    width: 100%;
+    height: 735px !important;
+    margin: -25px auto 0;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 25% 60%, rgba(16, 185, 129, 0.11), transparent 15%),
+      radial-gradient(circle at 35% 35%, rgba(56, 189, 248, 0.11), transparent 20%);
+}
+
+.skill-bubble {
+    position: absolute;
+    top: 0;
+    left: 0;
+    margin: 0 !important;
+    border-radius: 50%;
+    cursor: pointer;
+    transform-origin: center center;
+    will-change: transform, opacity;
+
+    /* Translucent hollow center */
+    background: radial-gradient(
+        circle at 30% 30%,
+        rgba(255, 255, 255, 0.14) 0%,
+        rgba(255, 255, 255, 0.03) 55%,
+        rgba(251, 86, 7, 0.12) 100%
+    );
+
+    /* Iridescent soap film rim */
+    box-shadow:
+        inset 0 0 12px rgba(255, 255, 255, 0.35),
+        inset 4px 0 10px rgba(255, 0, 128, 0.35),
+        inset -4px 0 10px rgba(0, 240, 255, 0.35),
+        inset 0 -5px 10px rgba(252, 252, 252, 0.62),
+        0 4px 12px rgba(0, 0, 0, 0.3);
+
+    transition: scale 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+           box-shadow 0.9s ease,
+           background 0.7s ease,
+           backdrop-filter 0.7s ease;
+}
+
+/* --- Bubble hover effect --- */
+.skill-bubble.is-hovered {
+    z-index: 999 !important;
+    filter: none !important;
+    opacity: 1 !important;
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    box-shadow:
+        inset 0 0 18px rgba(255, 255, 255, 0.5),
+        inset -6px 0 14px rgba(0, 240, 255, 0.5),
+        inset 6px 0 14px rgba(252, 252, 252, 0.42),
+        inset 0 -8px 16px rgba(254, 127, 45, 0.65),
+        0 10px 25px rgba(251, 86, 7, 0.35);
+}
+.skill-bubble.is-hovered .skill-icon { opacity: 0 !important; }
+.skill-bubble.is-hovered .bubble-info {
+    opacity: 1 !important;
+    transform: scale(1) !important;
+}
+
+/* Main glossy light reflection (top-left) */
+.skill-bubble::before {
+    content: "";
+    position: absolute;
+    top: 14%;
+    left: 18%;
+    width: 16px;
+    height: 9px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.75);
+    transform: rotate(-35deg);
+    filter: blur(0.5px);
+    pointer-events: none;
+}
+
+/* Secondary tiny pinpoint glint */
+.skill-bubble::after {
+    content: "";
+    position: absolute;
+    top: 32%;
+    left: 14%;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.65);
+    pointer-events: none;
+}
+
+/* Size Tiers based on experience */
+.bubble-sm { width: 6.3rem; height: 6.3rem; }
+.bubble-md { width: 8.5rem; height: 8.5rem; }
+.bubble-lg { width: 9.7rem; height: 9.7rem; }
+.bubble-xl { width: 11.5rem; height: 11.5rem; }
+
+
+/* Style for exploding bubbles when filter meny is clicked */
+.bubble-pop-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 2px solid rgba(0, 240, 255, 0.85);
+    box-shadow: 0 0 12px rgba(251, 86, 7, 0.7), inset 0 0 10px rgba(255, 255, 255, 0.6);
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(0.8);
+    animation: popRingExpand 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    z-index: 950;
+}
+
+@keyframes popRingExpand {
+    0%   { opacity: 1; transform: translate(-50%, -50%) scale(0.85); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(1.55); border-width: 0px; }
+}
+
+/* Tiny Soap Droplet Particles */
+.bubble-droplet {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #ffffff, #00f0ff 60%, #fb5607);
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    animation: dropletFly 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    z-index: 951;
+}
+
+@keyframes dropletFly {
+    0%   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.2); }
+}
+
+.skill-icon {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 52.5%;
+    height: 52.5%;
+    object-fit: contain;
+    z-index: 1;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
+    transition: opacity 0.45s ease, transform 0.7s ease;
+}
+.skill-bubble:hover .skill-icon {
+    opacity: 0 !important;
+    transform: scale(0.6);
+}
+
+/* Default State: Text Hidden */
+.bubble-info {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0.75rem;
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity 0.55s ease 0.15s, transform 0.7s ease;
+  pointer-events: none;
+}
+.skill-bubble:hover .bubble-info {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Bubble hover to shows skill name */
+.bubble-name {
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1.15;
+    color: #ffffff;
+    margin-bottom: 0.2rem;
+}
+
+/* Bubble hover to shows years of experience */
+.bubble-exp {
+    margin-top: 8px;
+    font-size: 0.67rem;
+    font-weight: 700;
+    color: #FF4D00;
+    background: rgba(13, 27, 42, 0.75);
+    padding: 0.11rem 0.90rem;
+    border-radius: 999px;
+    border: 1px solid rgba(251, 86, 7, 0.4);
+}
+
+/* Subtle organic floating motion */
+@keyframes bubbleFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+}
+
+.inset-clow-btn{
+    position: absolute;
+    bottom: 15px;
+    left: 43%;
+    z-index: 1000;
+}
+
+/* Freezes CSS keyframe floating animations cleanly in place */
+.skills-stage.is-paused .skill-bubble,
+.skills-stage.is-paused .skill-bubble::before,
+.skills-stage.is-paused .skill-bubble::after {
+    animation-play-state: paused !important;
+}
+
+/* Modal style to list all Skills */
+/* Modal Backdrop */
+.skills-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(6, 13, 22, 0.78);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.85s ease;
+    z-index: 2000;
+}
+
+.skills-modal-backdrop.is-open, .skills-modal-backdrop.is-closing {
+    visibility: visible;
+}
+
+.skills-modal-backdrop.is-open{
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.skills-modal-backdrop.skills-modal-backdrop.is-closing{
+    opacity: 0;
+    pointer-events: none;
+}
+
+.skills-modal-backdrop.is-open .skills-modal-card {
+    animation: fadeInUp;
+    animation-duration: 0.75s;
+    animation-fill-mode: both;
+}
+
+.skills-modal-backdrop.is-closing .skills-modal-card{
+    animation: fadeOutDown;
+    animation-duration: 0.85s;
+    animation-fill-mode: both;
+}
+
+/* Modal Sill Card */
+.skills-modal-card {
+    width: 100%;
+    max-width: 780px;
+    max-height: 82vh;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(145deg, rgba(16, 32, 48, 0.96), rgba(10, 20, 32, 0.98));
+    border: .4px solid #01497c;
+    box-shadow: 0 8px 24px rgba(16, 185, 129, 0.28);
+    border-radius: 18px;
+    overflow: hidden;
+    position: relative;
+}
+
+.skills-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.skills-modal-close {
+    color: rgba(16, 185, 129, 0.48);
+    border: 2px solid rgba(16, 185, 129, 0.48);
+    background-color: transparent;
+    width: 29px;
+    height: 29px;
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+        background 1.4s ease-in,
+        border-color 0.6s ease-out,
+        color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+.skills-modal-close:hover {
+    transform: rotate(180deg);
+    color: black;
+    border: 1px solid transparent;
+    background: linear-gradient(135deg, var(--accent-green) 0%, var(--accent-blue) 100%);
+    box-shadow: 0 8px 24px rgba(16, 185, 129, 0.28);
+}
+
+.skills-modal-body {
+    padding: 1.25rem 1.5rem 1.5rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    background:
+      radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.11), transparent 55%),
+      radial-gradient(circle at 50% 85%, rgba(56, 189, 248, 0.11), transparent 50%);
+}
+
+.skills-modal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 0.65rem;
+}
+
+.skill-pill-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.65rem 0.9rem;
+    border-radius: 22px;
+    overflow: hidden;
+
+    /* Darker smoked-navy translucent interior */
+    background: radial-gradient(
+        circle at 15% 20%,
+        rgba(255, 255, 255, 0.06) 0%,
+        rgba(9, 19, 31, 0.85) 55%,
+        rgba(6, 13, 22, 0.95) 100%
+    );
+
+    /* Tight, delicate iridescent rim */
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    box-shadow:
+        inset 0 0 5px rgba(255, 255, 255, 0.12),
+        inset 2px 0 4px rgba(255, 0, 128, 0.18),
+        inset -2px 0 4px rgba(0, 240, 255, 0.18),
+        inset 0 -1.5px 4px rgba(252, 252, 252, 0.22),
+        0 4px 10px rgba(0, 0, 0, 0.35);
+
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+}
+
+/* Hover state: stays dark with a compact, crisp rim glow */
+.skill-pill-card:hover {
+    border-color: rgba(254, 127, 45, 0.35);
+    background: radial-gradient(
+        circle at 15% 20%,
+        rgba(255, 255, 255, 0.1) 0%,
+        rgba(11, 23, 38, 0.9) 60%,
+        rgba(251, 86, 7, 0.12) 100%
+    );
+    box-shadow:
+        inset 0 0 6px rgba(255, 255, 255, 0.22),
+        inset -2.5px 0 5px rgba(0, 240, 255, 0.28),
+        inset 2.5px 0 5px rgba(255, 0, 128, 0.22),
+        inset 0 -2px 5px rgba(254, 127, 45, 0.35),
+        0 6px 14px rgba(0, 0, 0, 0.45);
+}
+
+.skill-pill-card img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.skill-pill-name {
+    color: #ffffff;
+    font-size: 0.80rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.skill-pill-exp {
+    margin-left: auto;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #fe7f2d;
+    background: rgba(251, 86, 7, 0.14);
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    flex-shrink: 0;
+}
+
+
+/* =================== CONTACT MODAL STYLES ====================== box-shadow: 0 8px 24px rgba(16, 185, 129, 0.28); */
+.contact-modal-card {
+    max-width: 630px;
+    border: .4px solid #01497c;
+    transition: transform 0.27s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.27s ease, border-color 0.27s ease;
+}
+.contact-modal-card.is-pulsing {
+    transform: scale(1.02) !important;
+    border-color: rgba(254, 127, 45, 0.75) !important;
+    box-shadow: 0 0 28px rgba(251, 86, 7, 0.35) !important;
+}
+
+.contacts-pill{
+    width: 125px;
+    font-size: 13px;
+    font-weight: 300;
+    align-items: center;
+    justify-content: center;
+    padding: 0.45rem !important;
+    border-radius: 22px;
+    overflow: hidden;
+    text-decoration: none;
+}
+
+.contact-label {
+    font-family: "Raleway", sans-serif;
+    display: block;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 0.78rem;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+}
+
+.contact-input {
+    font-family: "Raleway", sans-serif;
+    width: 100%;
+    padding: 0.65rem 0.85rem;
+    border-radius: 10px;
+    background: rgba(9, 19, 31, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    font-size: 0.88rem;
+    line-height: 1.5rem;
+    letter-spacing: .12rem;
+    outline: none;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.contact-input:focus {
+    border-color: #fe7f2d;
+    box-shadow: 0 0 0 3px rgba(251, 86, 7, 0.18);
+}
+
+.select-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.contact-select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 2.4rem;
+    cursor: pointer;
+}
+
+.contact-select option {
+    background-color: #09131f;
+    color: #ffffff;
+}
+
+.select-arrow {
+    position: absolute;
+    right: 0.9rem;
+    top: 50%;
+    transform: translateY(-50%) rotate(0deg);
+    color: #fe7f2d;
+    font-size: 0.85rem;
+    pointer-events: none;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.25s ease;
+}
+
+/* Flips 180° smoothly when the select input is focused */
+.select-wrapper:focus-within .select-arrow {
+    transform: translateY(-50%) rotate(180deg);
+    color: #9ef01a;
+}
+
+.contact-input.is-invalid {
+    border-color: #ef4444 !important;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.22) !important;
+}
+
+.contact-error {
+    display: block;
+    color: #f87171;
+    font-size: .85rem;
+    font-weight: 600;
+    margin-top: 0.25rem;
+}
+
+.contact-label.required::before {
+    content: "* ";
+    color: #f87171;
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 0;
+}
+
+@keyframes planeFlyAway {
+    0%{
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+    }
+    38%{
+        transform: translate(26px, -26px) scale(0.85);
+        opacity: 0;
+    }
+    39%{
+        transform: translate(-24px, 24px) scale(0.85);
+        opacity: 0;
+    }
+    100%{
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+    }
+}
+
+/** Style for success card in the modal contact **/
+.contact-success-card {
+     opacity: 0 !important;
+     background: linear-gradient(145deg, rgba(15, 35, 56, 0.96) 0%, rgba(9, 19, 31, 0.98) 100%);
+     border: .7px solid rgba(16, 185, 129, 0.35);
+     border-radius: 16px;
+     padding: 3rem 2rem;
+     min-height: 360px;
+     display: flex;
+     align-content: center;
+     justify-content: center;
+     flex-direction: column;
+     animation: fadeScaleIn 0.3s ease forwards;
+     transform: translateY(16px) scale(0.98);
+     transition: opacity 3.8s cubic-bezier(0.22, 1, 0.36, 1), transform 3.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.contact-success-card.is-visible{
+    opacity: 1 !important;
+    transform: translateY(0) scale(1);
+}
+
+.success-icon-ring {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: rgba(16, 185, 129, 0.14);
+    border: 2px solid #10b981;
+    color: #10b981;
+    font-size: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 24px rgba(16, 185, 129, 0.25);
+}
+
+.text-emerald { color: #10b981; }
+
+.text-light-muted {
+    color: #94a3b8;
+    max-width: 400px;
+    line-height: 1.6;
+}
+
+@keyframes fadeScaleIn {
+  from {
+      opacity: 0;
+      transform: scale(0.97);
+  }
+  to {
+      opacity: 1;
+      transform: scale(1);
+  }
+}
+
+
+@media (max-width: 640px) {
+    .footer-links-group {
+        gap: 2.5rem;
+        margin-left: 5rem;
+    }
+
+    .back-to-top{
+        display: none;
+        margin-left: 7rem;
+        float: right;
+    }
+    .back_top_md{ display: block;}
+}
+
+@media (max-width: 767px) {
+    .navbar-brand { margin-top: -21px !important; }
+    .mobile-avg{ display: block !important; }
+    .celio-img-none{ display: none; }
+    .navbar-nav .nav-link::after {  width: 12%; left: 0 !important; }
+
+    .files-text{ background-color: transparent; }
+}
+
+@media (min-width: 1200px) {
+    .files-text{ background-color: transparent; }
+}

@@ -1,0 +1,374 @@
+{% block content %}
+    <div class="col-md-5 col-lg-2 col-xxl-1 offset-xxl-1 mt-4 d-none d-md-block">
+        <svg xmlns="http://w3.org" viewBox="30 -10 320 770" width="320" height="770" role="img"
+            aria-label="From Brazil to the USA">
+            <defs>
+                <!-- Vertical upward flight path with curves and a full loop-the-loop -->
+                <path id="flight-route" d="M 150 555 C 235 510, 205 435, 148 405 C 90 375, 90 440,
+                    148 430 C 205 420, 225 345, 140 305 C 85 280, 125 240, 150 220" />
+
+                <!-- Soft drop shadow for 3D depth -->
+                <filter id="drop-shadow" x="-20%" y="-20%" width="140%" height="140%">
+                    <feDropShadow dx="0" dy="10" stdDeviation="7" flood-color="#0f172a" flood-opacity="0.18" />
+                </filter>
+
+                <!-- Torch glow -->
+                <filter id="torch-glow" x="-50%" y="-50%" width="200%" height="200%">
+                    <feGaussianBlur stdDeviation="4" result="blur" />
+                    <feMerge>
+                        <feMergeNode in="blur" />
+                        <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                </filter>
+
+                <!-- 3D Gradients: Brazil (#70e000 theme) -->
+                <linearGradient id="br-hill-left" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#9ef01a" />
+                    <stop offset="100%" stop-color="#70e000" />
+                </linearGradient>
+
+                <linearGradient id="br-hill-right" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#55a600" />
+                    <stop offset="100%" stop-color="#387000" />
+                </linearGradient>
+
+                <linearGradient id="stone-light" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#ffffff" />
+                    <stop offset="100%" stop-color="#e2e8f0" />
+                </linearGradient>
+
+                <linearGradient id="stone-shadow" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#94a3b8" />
+                    <stop offset="100%" stop-color="#64748b" />
+                </linearGradient>
+
+                <!-- 3D Gradients: USA (#1e96fc theme) -->
+                <linearGradient id="us-base-left" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#f1f5f9" />
+                    <stop offset="100%" stop-color="#cbd5e1" />
+                </linearGradient>
+
+                <linearGradient id="us-base-right" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#64748b" />
+                    <stop offset="100%" stop-color="#334155" />
+                </linearGradient>
+
+                <linearGradient id="usa-statue-light" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#60b5ff" />
+                    <stop offset="100%" stop-color="#1e96fc" />
+                </linearGradient>
+
+                <linearGradient id="usa-statue-shadow" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#1274c9" />
+                    <stop offset="100%" stop-color="#0b4f8a" />
+                </linearGradient>
+
+                <!-- 3D Gradients: Airplane -->
+                <linearGradient id="plane-fuselage" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#ffffff" />
+                    <stop offset="55%" stop-color="#e2e8f0" />
+                    <stop offset="100%" stop-color="#94a3b8" />
+                </linearGradient>
+
+                <linearGradient id="plane-wing" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#60b5ff" />
+                    <stop offset="100%" stop-color="#1e96fc" />
+                </linearGradient>
+            </defs>
+
+            <!-- ==================== USA - STATUE OF LIBERTY ==================== -->
+            <g id="symbol-usa" transform="translate(230, 160) scale(1.05) translate(-665, -280)" filter="url(#drop-shadow)">
+                <!-- Isometric Island Base (#1e96fc) -->
+                <polygon points="665,355 585,316 665,278 745,316" fill="#bae6fd" />
+                <polygon points="585,316 665,355 665,367 585,328" fill="#1e96fc" />
+                <polygon points="665,355 745,316 745,328 665,367" fill="#1274c9" />
+
+                <!-- Lower 3D Pedestal Tier -->
+                <polygon points="665,268 624,286 665,305 706,286" fill="#f8fafc" />
+                <polygon points="624,286 665,305 665,329 624,310" fill="url(#us-base-left)" />
+                <polygon points="665,305 706,286 706,310 665,329" fill="url(#us-base-right)" />
+
+                <!-- Upper 3D Pedestal Tier -->
+                <polygon points="665,230 641,241 665,252 689,241" fill="#ffffff" />
+                <polygon points="641,241 665,252 665,286 641,275" fill="url(#us-base-left)" />
+                <polygon points="665,252 689,241 689,275 665,286" fill="url(#us-base-right)" />
+
+                <!-- 3D Statue Robe (#1e96fc theme) -->
+                <polygon points="665,170 654,178 649,244 665,252" fill="url(#usa-statue-light)" />
+                <polygon points="665,170 676,178 681,244 665,252" fill="url(#usa-statue-shadow)" />
+
+                <!-- Tablet in Left Hand -->
+                <polygon points="674,188 684,193 682,207 672,202" fill="#60b5ff" stroke="#0b4f8a"
+                    stroke-width="0.9" />
+
+                <!-- Raised Right Arm & 3D Torch -->
+                <polygon points="656,181 639,148 646,145 661,176" fill="url(#usa-statue-light)" />
+                <ellipse cx="641" cy="144" rx="5.5" ry="2.4" fill="#fbbf24" />
+                <path d="M 641 144 C 637 138, 639 131, 642 127 C 645 132, 646 138, 641 144 Z"
+                    fill="#f59e0b" filter="url(#torch-glow)" />
+
+                <!-- 3D Head & Crown Spikes -->
+                <circle cx="665" cy="162" r="6" fill="#1274c9" />
+                <path d="M 665 156 A 6 6 0 0 0 665 168 Z" fill="#60b5ff" />
+                <path d="M 657 159 L 651 152 M 661 157 L 658 148 M 665 156 L 665 147 M 669 157 L 672 148 M 673 159 L 679 152"
+                    stroke="#1e96fc" stroke-width="2" stroke-linecap="round" />
+
+                <!-- Waving USA Flag at Base -->
+                <g id="flag-usa" transform="translate(716, 276)">
+                    <line x1="0" y1="0" x2="0" y2="38" stroke="#334155" stroke-width="2" stroke-linecap="round" />
+                    <circle cx="0" cy="-1" r="1.8" fill="#fbbf24" />
+
+                    <g>
+                        <animateTransform attributeName="transform" type="skewY" values="-4; 5; -4" dur="1.8s" repeatCount="indefinite" />
+                        <path d="M 1 1 Q 10 -2 19 1 Q 28 4 36 1 L 36 21 Q 28 24 19 21 Q 10 18 1 21 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.5" />
+                        <path d="M 1 1 Q 10 -2 19 1 Q 28 4 36 1 L 36 4.5 Q 28 7.5 19 4.5 Q 10 1.5 1 4.5 Z" fill="#ef4444" />
+                        <path d="M 1 8 Q 10 5 19 8 Q 28 11 36 8 L 36 11.5 Q 28 14.5 19 11.5 Q 10 8.5 1 11.5 Z" fill="#ef4444" />
+                        <path d="M 1 15 Q 10 12 19 15 Q 28 18 36 15 L 36 18.5 Q 28 21.5 19 18.5 Q 10 15.5 1 18.5 Z" fill="#ef4444" />
+                        <path d="M 1 1 Q 9 -1.5 16 0.5 L 16 11.5 Q 9 9.5 1 11.5 Z" fill="#1d4ed8" />
+
+                        <circle cx="5" cy="4" r="0.8" fill="#ffffff" />
+                        <circle cx="11" cy="4" r="0.8" fill="#ffffff" />
+                        <circle cx="8" cy="6.5" r="0.8" fill="#ffffff" />
+                        <circle cx="5" cy="8.5" r="0.8" fill="#ffffff" />
+                        <circle cx="11" cy="8.5" r="0.8" fill="#ffffff" />
+                    </g>
+                </g>
+            </g>
+
+            <!-- ==================== VERTICAL LOOPING & CURVING FLIGHT PATH ==================== -->
+            <use href="#flight-route" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="6 7" stroke-linecap="round" />
+
+            <!-- ==================== 3D BRAZIL - CHRIST THE REDEEMER ==================== -->
+            <g id="symbol-brazil" transform="translate(110, 590) scale(1.05) translate(-155, -280)" filter="url(#drop-shadow)">
+                <!-- Isometric Ground Base (#70e000) -->
+                <polygon points="155,355 80,318 155,280 230,318" fill="#d9f99d" />
+                <polygon points="80,318 155,355 155,367 80,330" fill="#70e000" />
+                <polygon points="155,355 230,318 230,330 155,367" fill="#4d9900" />
+
+                <!-- 3D Faceted Corcovado Mountain -->
+                <polygon points="155,245 100,312 155,334" fill="url(#br-hill-left)" />
+                <polygon points="155,245 155,334 210,312" fill="url(#br-hill-right)" />
+
+                <!-- 3D Pedestal -->
+                <polygon points="155,220 139,227 155,234 171,227" fill="#f8fafc" />
+                <polygon points="139,227 155,234 155,256 139,249" fill="url(#stone-light)" />
+                <polygon points="155,234 171,227 171,249 155,256" fill="url(#stone-shadow)" />
+
+                <!-- 3D Statue Robe & Outstretched Arms -->
+                <polygon points="110,176 149,176 149,185 112,183" fill="url(#stone-light)" />
+                <polygon points="112,183 149,185 149,188 114,185" fill="#94a3b8" />
+                <polygon points="161,176 200,176 198,183 161,185" fill="url(#stone-shadow)" />
+                <polygon points="161,185 198,183 196,185 161,188" fill="#475569" />
+                <polygon points="155,168 147,176 145,230 155,234" fill="url(#stone-light)" />
+                <polygon points="155,168 163,176 165,230 155,234" fill="url(#stone-shadow)" />
+                <circle cx="155" cy="161" r="6" fill="#cbd5e1" />
+                <path d="M 155 155 A 6 6 0 0 0 155 167 Z" fill="#ffffff" />
+
+                <!-- Waving Brazil Flag at Base -->
+                <g id="flag-brazil" transform="translate(204, 276)">
+                      <line x1="0" y1="0" x2="0" y2="38" stroke="#334155" stroke-width="2" stroke-linecap="round" />
+                      <circle cx="0" cy="-1" r="1.8" fill="#fbbf24" />
+
+                    <g>
+                        <animateTransform attributeName="transform" type="skewY" values="-4; 5; -4" dur="1.7s" repeatCount="indefinite" />
+                        <path d="M 1 1 Q 10 -2 19 1 Q 28 4 36 1 L 36 21 Q 28 24 19 21 Q 10 18 1 21 Z" fill="#16a34a" />
+                        <polygon points="18.5,3.5 32,11 18.5,18.5 5,11" fill="#facc15" />
+                        <circle cx="18.5" cy="11" r="4.5" fill="#1d4ed8" />
+                        <path d="M 14.2 10.2 Q 18.5 9 22.8 11.8" fill="none" stroke="#ffffff" stroke-width="1" />
+                    </g>
+                </g>
+            </g>
+
+            <!-- ==================== 3D AIRPLANE (FLIES UPWARD FROM BRAZIL TO USA) ==================== -->
+            <g id="airplane" filter="url(#drop-shadow)">
+                <!-- Far Wing -->
+                <polygon points="4,-2 -9,-20 -15,-20 -6,-2" fill="#1274c9" />
+                <!-- Tail Fin -->
+                <polygon points="-16,0 -25,-12 -28,-12 -22,0" fill="#70e000" />
+                <!-- Horizontal Stabilizer -->
+                <polygon points="-18,2 -26,9 -29,9 -23,2" fill="#1e96fc" />
+                <!-- 3D Cylindrical Fuselage -->
+                <path d="M 25 1 C 25 -3.5, 16 -6, 5 -6 L -20 -3.5 L -25 0 L -20 4.5 L 5 6 C 16 6, 25 4.5, 25 1 Z" fill="url(#plane-fuselage)" />
+                <!-- Cockpit Windshield -->
+                <path d="M 18 -3 L 23 -0.5 L 18 0.5 Z" fill="#0f172a" />
+                <!-- Passenger Windows -->
+                <line x1="-9" y1="-1" x2="11" y2="-1" stroke="#334155" stroke-width="1.6" stroke-dasharray="1.8 2.8" />
+                <!-- Near Wing (#1e96fc) -->
+                <polygon points="6,2 -8,22 -15,22 -5,2" fill="url(#plane-wing)" />
+                <!-- Jet Engine Pod -->
+                <rect x="-5" y="9" width="8" height="4" rx="1.8" fill="#475569" />
+
+                <!-- Built-in Motion Along Vertical Looping Curve -->
+                <animateMotion dur="6.5s" repeatCount="indefinite" rotate="auto" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.42 0 0.58 1">
+                    <mpath href="#flight-route" />
+                </animateMotion>
+            </g>
+        </svg>
+    </div>
+
+    <div class="d-block d-sm-none mobile-avg mb-3 w-100 px-2">
+        <svg xmlns="http://w3.org" viewBox="0 0 460 150" class="mobile-svg" role="img"
+            aria-label="From Brazil to the USA">
+            <defs>
+                <!-- Unique IDs so hiding the desktop SVG never hides these gradients/filters -->
+                <filter id="mob-drop-shadow" x="-20%" y="-20%" width="140%" height="140%">
+                    <feDropShadow dx="0" dy="4" stdDeviation="3.5" flood-color="#0f172a" flood-opacity="0.18" />
+                </filter>
+
+                <filter id="mob-torch-glow" x="-50%" y="-50%" width="200%" height="200%">
+                    <feGaussianBlur stdDeviation="2.5" result="blur" />
+                    <feMerge>
+                        <feMergeNode in="blur" />
+                        <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                </filter>
+
+                <linearGradient id="mob-br-hill-left" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#9ef01a" />
+                    <stop offset="100%" stop-color="#70e000" />
+                </linearGradient>
+
+                <linearGradient id="mob-br-hill-right" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#55a600" />
+                    <stop offset="100%" stop-color="#387000" />
+                </linearGradient>
+
+                <linearGradient id="mob-stone-light" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#ffffff" />
+                    <stop offset="100%" stop-color="#e2e8f0" />
+                </linearGradient>
+
+                <linearGradient id="mob-stone-shadow" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#94a3b8" />
+                    <stop offset="100%" stop-color="#64748b" />
+                </linearGradient>
+
+                <linearGradient id="mob-us-base-left" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#f1f5f9" />
+                    <stop offset="100%" stop-color="#cbd5e1" />
+                </linearGradient>
+
+                <linearGradient id="mob-us-base-right" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#64748b" />
+                    <stop offset="100%" stop-color="#334155" />
+                </linearGradient>
+
+                <linearGradient id="mob-usa-statue-light" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#60b5ff" />
+                    <stop offset="100%" stop-color="#1e96fc" />
+                </linearGradient>
+
+                <linearGradient id="mob-usa-statue-shadow" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#1274c9" />
+                    <stop offset="100%" stop-color="#0b4f8a" />
+                </linearGradient>
+
+                <linearGradient id="mob-plane-fuselage" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#ffffff" />
+                    <stop offset="55%" stop-color="#e2e8f0" />
+                    <stop offset="100%" stop-color="#94a3b8" />
+                </linearGradient>
+
+                <linearGradient id="mob-plane-wing" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#60b5ff" />
+                    <stop offset="100%" stop-color="#1e96fc" />
+                </linearGradient>
+            </defs>
+
+            <!-- LEFT: 3D BRAZIL -->
+            <g transform="translate(56, 86) scale(0.55) translate(-155, -280)" filter="url(#mob-drop-shadow)">
+                <polygon points="155,355 80,318 155,280 230,318" fill="#d9f99d" />
+                <polygon points="80,318 155,355 155,367 80,330" fill="#70e000" />
+                <polygon points="155,355 230,318 230,330 155,367" fill="#4d9900" />
+                <polygon points="155,245 100,312 155,334" fill="url(#mob-br-hill-left)" />
+                <polygon points="155,245 155,334 210,312" fill="url(#mob-br-hill-right)" />
+                <polygon points="155,220 139,227 155,234 171,227" fill="#f8fafc" />
+                <polygon points="139,227 155,234 155,256 139,249" fill="url(#mob-stone-light)" />
+                <polygon points="155,234 171,227 171,249 155,256" fill="url(#mob-stone-shadow)" />
+                <polygon points="110,176 149,176 149,185 112,183" fill="url(#mob-stone-light)" />
+                <polygon points="112,183 149,185 149,188 114,185" fill="#94a3b8" />
+                <polygon points="161,176 200,176 198,183 161,185" fill="url(#mob-stone-shadow)" />
+                <polygon points="161,185 198,183 196,185 161,188" fill="#475569" />
+                <polygon points="155,168 147,176 145,230 155,234" fill="url(#mob-stone-light)" />
+                <polygon points="155,168 163,176 165,230 155,234" fill="url(#mob-stone-shadow)" />
+                <circle cx="155" cy="159" r="8.2" fill="#cbd5e1" />
+                <path d="M 155 150.8 A 8.2 8.2 0 0 0 155 167.2 Z" fill="#ffffff" />
+
+                <!-- Waving Brazil Flag -->
+                <g transform="translate(204, 276)">
+                    <line x1="0" y1="0" x2="0" y2="38" stroke="#334155" stroke-width="2.2" stroke-linecap="round" />
+                    <circle cx="0" cy="-1" r="2" fill="#fbbf24" />
+                    <g>
+                        <animateTransform attributeName="transform" type="skewY" values="-4; 5; -4" dur="1.7s" repeatCount="indefinite" />
+                        <path d="M 1 1 Q 10 -2 19 1 Q 28 4 36 1 L 36 21 Q 28 24 19 21 Q 10 18 1 21 Z" fill="#16a34a" />
+                        <polygon points="18.5,3.5 32,11 18.5,18.5 5,11" fill="#facc15" />
+                        <circle cx="18.5" cy="11" r="4.5" fill="#1d4ed8" />
+                        <path d="M 14.2 10.2 Q 18.5 9 22.8 11.8" fill="none" stroke="#ffffff" stroke-width="1" />
+                    </g>
+                </g>
+            </g>
+
+            <!-- STRAIGHT FLIGHT PATH -->
+            <path d="M 105 68 L 355 68" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round" />
+
+            <!-- RIGHT: 3D USA -->
+            <g transform="translate(404, 86) scale(0.55) translate(-665, -280)" filter="url(#mob-drop-shadow)">
+                <polygon points="665,355 585,316 665,278 745,316" fill="#bae6fd" />
+                <polygon points="585,316 665,355 665,367 585,328" fill="#1e96fc" />
+                <polygon points="665,355 745,316 745,328 665,367" fill="#1274c9" />
+                <polygon points="665,268 624,286 665,305 706,286" fill="#f8fafc" />
+                <polygon points="624,286 665,305 665,329 624,310" fill="url(#mob-us-base-left)" />
+                <polygon points="665,305 706,286 706,310 665,329" fill="url(#mob-us-base-right)" />
+                <polygon points="665,230 641,241 665,252 689,241" fill="#ffffff" />
+                <polygon points="641,241 665,252 665,286 641,275" fill="url(#mob-us-base-left)" />
+                <polygon points="665,252 689,241 689,275 665,286" fill="url(#mob-us-base-right)" />
+                <polygon points="665,170 654,178 649,244 665,252" fill="url(#mob-usa-statue-light)" />
+                <polygon points="665,170 676,178 681,244 665,252" fill="url(#mob-usa-statue-shadow)" />
+                <polygon points="674,188 684,193 682,207 672,202" fill="#60b5ff" stroke="#0b4f8a" stroke-width="0.9" />
+                <polygon points="656,181 639,148 646,145 661,176" fill="url(#mob-usa-statue-light)" />
+
+                <ellipse cx="641" cy="144" rx="5.5" ry="2.4" fill="#fbbf24" />
+                <path d="M 641 144 C 637 138, 639 131, 642 127 C 645 132, 646 138, 641 144 Z" fill="#f59e0b" filter="url(#mob-torch-glow)" />
+                <circle cx="665" cy="160" r="8.2" fill="#1274c9" />
+                <path d="M 665 151.8 A 8.2 8.2 0 0 0 665 168.2 Z" fill="#60b5ff" />
+                <path d="M 655 156 L 647 148 M 660 153 L 656 143 M 665 152 L 665 141 M 670 153 L 674 143 M 675 156 L 683 148" stroke="#1e96fc" stroke-width="2.2" stroke-linecap="round" />
+
+                <!-- Waving USA Flag -->
+                <g transform="translate(716, 276)">
+                    <line x1="0" y1="0" x2="0" y2="38" stroke="#334155" stroke-width="2.2" stroke-linecap="round" />
+                    <circle cx="0" cy="-1" r="2" fill="#fbbf24" />
+
+                    <g>
+                        <animateTransform attributeName="transform" type="skewY" values="-4; 5; -4" dur="1.8s" repeatCount="indefinite" />
+                        <path d="M 1 1 Q 10 -2 19 1 Q 28 4 36 1 L 36 21 Q 28 24 19 21 Q 10 18 1 21 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.5" />
+                        <path d="M 1 1 Q 10 -2 19 1 Q 28 4 36 1 L 36 4.5 Q 28 7.5 19 4.5 Q 10 1.5 1 4.5 Z" fill="#ef4444" />
+                        <path d="M 1 8 Q 10 5 19 8 Q 28 11 36 8 L 36 11.5 Q 28 14.5 19 11.5 Q 10 8.5 1 11.5 Z" fill="#ef4444" />
+                        <path d="M 1 15 Q 10 12 19 15 Q 28 18 36 15 L 36 18.5 Q 28 21.5 19 18.5 Q 10 15.5 1 18.5 Z" fill="#ef4444" />
+                        <path d="M 1 1 Q 9 -1.5 16 0.5 L 16 11.5 Q 9 9.5 1 11.5 Z" fill="#1d4ed8" />
+                        <circle cx="5" cy="4" r="0.8" fill="#ffffff" />
+                        <circle cx="11" cy="4" r="0.8" fill="#ffffff" />
+                        <circle cx="8" cy="6.5" r="0.8" fill="#ffffff" />
+                        <circle cx="5" cy="8.5" r="0.8" fill="#ffffff" />
+                        <circle cx="11" cy="8.5" r="0.8" fill="#ffffff" />
+                    </g>
+                </g>
+            </g>
+
+            <!-- 3D AIRPLANE -->
+            <g filter="url(#mob-drop-shadow)">
+                <g transform="scale(0.8)">
+                    <polygon points="3.5,-1.5 -8,-17 -13,-17 -5,-1.5" fill="#1274c9" />
+                    <polygon points="-14,0 -22,-10.5 -24.5,-10.5 -19.5,0" fill="#70e000" />
+                    <polygon points="-16,1.5 -23,8 -25.5,8 -20.5,1.5" fill="#1e96fc" />
+                    <path d="M 22 1 C 22 -3, 14 -5.2, 4.5 -5.2 L -17.5 -3 L -22 0 L -17.5 4 L 4.5 5.2 C 14 5.2, 22 4, 22 1 Z" fill="url(#mob-plane-fuselage)" />
+                    <path d="M 16 -2.6 L 20 -0.5 L 16 0.5 Z" fill="#0f172a" />
+                    <line x1="-8" y1="-1" x2="10" y2="-1" stroke="#334155" stroke-width="1.5" stroke-dasharray="1.6 2.5" />
+                    <polygon points="5,1.5 -7,19 -13,19 -4.5,1.5" fill="url(#mob-plane-wing)" />
+                    <rect x="-4" y="8" width="7" height="3.5" rx="1.5" fill="#475569" />
+                </g>
+
+                <animateMotion path="M 105 68 L 355 68" dur="5s" repeatCount="indefinite" />
+            </g>
+        </svg>
+    </div>
+{% endblock %}
