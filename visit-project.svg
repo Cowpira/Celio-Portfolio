@@ -1,0 +1,12 @@
+<svg width="175" height="44" viewBox="0 0 175 44" fill="none" xmlns="http://w3.org">
+  <defs>
+    <linearGradient id="brandGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#86EFAC" />
+      <stop offset="100%" stop-color="#38BDF8" />
+    </linearGradient>
+  </defs>
+  <rect width="175" height="44" rx="22" fill="url(#brandGrad)" />
+  <text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="700" font-size="15">
+    Visit Project ↗
+  </text>
+</svg>
