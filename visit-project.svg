@@ -5,8 +5,9 @@
       <stop offset="100%" stop-color="#38BDF8" />
     </linearGradient>
   </defs>
+  <!-- Change rx="22" to rx="8" for softer rounded corners -->
   <rect width="175" height="44" rx="22" fill="url(#brandGrad)" />
   <text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="700" font-size="15">
-    Visit Project
+    Visit Project ↗
   </text>
 </svg>
