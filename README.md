@@ -6,7 +6,7 @@ This is a Python &amp; FastAPI back-end app developed to promote my projects and
 </p>
 
 <p align="center">
-  <a href="https://your-project-url.com">
+  <a href="https://ck.deliveryti.com">
     <img src="visit.png" alt="Visit Project" width="150" height="80">
   </a>
 </p>
