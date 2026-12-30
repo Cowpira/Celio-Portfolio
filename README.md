@@ -5,3 +5,8 @@ This is a Python &amp; FastAPI back-end app developed to promote my projects and
   <img src="https://github.com/Cowpira/Celio-Portfolio/blob/main/homepage.JPG" alt="Celio's portfolio">
 </p>
 
+<p align="center">
+  <a href="https://your-project-url.com">
+    <img src="CelioL.-Portfolio/visit-project.svg" alt="Visit Project" \>
+  </a>
+</p>
