@@ -7,6 +7,6 @@ This is a Python &amp; FastAPI back-end app developed to promote my projects and
 
 <p align="center">
   <a href="https://your-project-url.com">
-    <img src="CelioL.-Portfolio/visit-project.svg" alt="Visit Project" \>
+    <img alt="Static Badge" src="https://img.shields.io/badge/Visit_Project-86EFAC?style=for-the-badge" alt="Visit Project" \>
   </a>
 </p>
