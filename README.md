@@ -2,6 +2,6 @@
 This is a Python &amp; FastAPI back-end app developed to promote my projects and work experiences, it uses Bootstrap 5, HTL5, CSS3, and JavaScript in the front-end.
 
 <p align="center">
-  <img src="[../homepage.jpg](https://github.com/Cowpira/Celio-Portfolio/blob/main/homepage.JPG)" alt="Alt text" width="400">
+  <img src="https://github.com/Cowpira/Celio-Portfolio/blob/main/homepage.JPG" alt="Alt text" width="400">
 </p>
 
