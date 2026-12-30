@@ -1457,11 +1457,15 @@ code, .mono { font-family: 'JetBrains Mono', monospace; }
 }
 
 @media (max-width: 767px) {
+    .navbar-collapse {
+        background-color: #111827;
+        padding: 1.5rem;
+        border-radius: 0.5rem;
+      }
     .navbar-brand { margin-top: -21px !important; }
     .mobile-avg{ display: block !important; }
     .celio-img-none{ display: none; }
     .navbar-nav .nav-link::after {  width: 12%; left: 0 !important; }
-
     .files-text{ background-color: transparent; }
 }
 
