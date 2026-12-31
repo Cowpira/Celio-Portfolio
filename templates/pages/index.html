@@ -21,14 +21,14 @@
 
     <body>
         <nav class="navbar navbar-expand-md navbar-dark navbar-custom fixed-top px-3">
-            <a class="navbar-brand mr-2" href="https://celiokelly.com">
+            <a class="navbar-brand mr-2" href="/">
                 <div class="signature-wrapper">
                    <span class="signature signature-first signature-color" data-animate="animate__fadeInUp animate__slower animate__delay-1s">
                     {{ data.name.split(' ')[0] }}
                    </span>
                     <span class="signature signature-second signature-color" data-animate="animate__fadeInUp animate__slower animate__delay-2s">
                         {{ data.name.split(' ')[2] }}
-                    </>
+                    </span>
                 </div>
             </a>
 
@@ -75,7 +75,6 @@
         <!-- Hero Section -->
         <header class="hero-section position-relative overflow-hidden">
             <div class="row d-flex justify-content-center">
-
                 <div class="mt-3 col-sm-3 col-md-4 d-none d-sm-flex justify-content-center align-items-end">
                     <img src="{{ url_for('static', path='images/celio.png') }}"
                         class="hero-portrait" alt="{{ data.name }}">
@@ -95,8 +94,7 @@
                             I build fast and scalable web applications.
                         </h1>
 
-                        <p class="lead hero-text py-4 text-justify" data-animate="animate__animated animate__fadeInUp animate__slow"
-                            style="max-width: 710px;">
+                        <p class="lead hero-text py-4" data-animate="animate__animated animate__fadeInUp animate__slow">
                             Graduated in Computer Science & System Analisys with a multi-language background in
                             <strong class="text-light fw-bold">Python<small class="text-light"> (FastAPI, Flask, Django)</small></strong>,
                             <strong class="text-light fw-bold">Java</strong>, and <strong class="text-light fw-bold">C#/.NET</strong>.
@@ -104,7 +102,11 @@
                         </p>
 
                         <div class="d-flex flex-wrap gap-3 mt-4">
-                            <a href="#projects" class="btn btn-accent" data-animate="animate__animated animate__fadeInUp animate__delay-1s animate__slow">
+                            <a href="#projects" class="d-block d-md-none btn btn-accent" data-animate="animate__animated animate__fadeInUp animate__delay-1s animate__slow">
+                                <i class="bi bi-file-earmark-code-fill me-2"></i> Works
+                            </a>
+
+                            <a href="#projects" class="d-none d-md-block btn btn-accent" data-animate="animate__animated animate__fadeInUp animate__delay-1s animate__slow">
                                 <i class="bi bi-file-earmark-code-fill me-2"></i> Featured Works
                             </a>
 
@@ -125,7 +127,7 @@
         <!-- About & Journey -->
         <section id="about" class="py-4 section-divider">
             <div class="container-section">
-                <div class="col-12 col-lg-10 offset-lg-2">
+                <div class="col-12 col-md-10 offset-md-1 offset-lg-2 offset-xxl-3">
                     <span class="mono text-green small text-uppercase">Journey</span>
                     <h2 class="fw-bold mb-3">From <label class="text-gradient display-6" data-animate="animate__animated animate__fadeInLeft animate__delay-1s animate__slow">Brazil</label>
                         to <label class="text-role display-6" data-animate="animate__animated animate__fadeInRight animate__delay-1s animate__slow">Texas</label>: Built on Adaptability
@@ -232,7 +234,7 @@
         <!-- Experiences -->
         <section id="experience" class="py-4 section-divider">
             <div class="container-section">
-                <div class="col-md-10 offset-md-1 d-flex justify-content-between align-items-end mb-4">
+                <div class="col-md-10 offset-md-1 px-2 d-flex justify-content-between align-items-end mb-4">
                     <div>
                         <span class="mono text-blue small text-uppercase">Works</span>
                         <h2 class="fw-bold mb-0" data-animate="animate__animated animate__fadeIn animate__delay-1s animate__slow">Past Experiences</h2>
@@ -243,9 +245,9 @@
                     </a>
                 </div>
 
-                <div class="row justify-content-evenly g-4">
+                <div class="row justify-content-evenly">
                     {% for exp in data.experiences %}
-                        <div class="col-11 col-sm-9 col-md-6 col-lg-5 col-xxl-4">
+                        <div class="mobile-col-10 col-6 col-lg-4 col-xxl-3 g-3 p-2">
                             <div class="portfolio-card card-green p-4 h-100 d-flex flex-column justify-content-between"
                                 data-animate="animate__animated animate__fadeInUp animate__slower" style="animation-delay: {{ loop.index0 * 0.65 }}s;">
                                 <div>
@@ -367,18 +369,18 @@
                         <i class="bi bi-asterisk"></i> hover the card to flip it</div>
                 </h3>
 
-                <div class="row justify-content-center g-3 mt-4">
+                <div class="row justify-content-evenly g-4 mt-4">
                     {% for project in data.projects %}
-                        <div class="col-6 col-md-5 col-lg-4 col-xxl-3 p-2">
+                        <div class="col-x col-9 col-md-4 col-xxl-3">
                             <div class="card-container">
                                 <div class="card-inner">
                                     <!-- PROJECT CARD FRONT SIDE -->
-                                    <div class="front-card project-card p-3 h-100 text-center" data-animate="animate__animated animate__fadeInUp animate__slower"
+                                    <div class="front-card project-card text-center p-3" data-animate="animate__animated animate__fadeInUp animate__slower"
                                         style="animation-delay: {{ loop.index0 * 0.75 }}s;">
                                         <img src="{{ url_for('static', path='/images/'~ project.icon ) }}" width="145" height="145" alt="Flutter">
 
-                                        <h5 class="fw-bold text-light py-4">{{ project.role }}</h5>
-                                        <small class="mono text-green">{{ project.languages }}</small>
+                                        <h5 class="fw-bold text-light">{{ project.role }}</h5>
+                                        <div class="mono text-green prj-langs">{{ project.languages }}</div>
                                     </div>
 
                                     <!-- PROJECT CARD BACK SIDE -->
@@ -410,19 +412,18 @@
         <section id="files" class="download-section py-5">
             <div class="container py-3">
                 <div class="row d-flex text-center">
-                    <h1 class="display-4 fw-bold py-3 text-gradient" data-animate="animate__animated animate__flash animate__delay-1s animate__repeat-2 animate__slow">
+                    <h1 class="display-4 fw-bold py-3 p-0 text-gradient" data-animate="animate__animated animate__flash animate__delay-1s animate__repeat-2 animate__slow">
                         Download Files
                     </h1> <br>
 
-                    <div class="col-12 d-flex justify-content-center">
-                        <p class="texts text-center files-text" data-animate="animate__animated animate__fadeInDown animate__delay-1s animate__slower">
-                            Dear headhunters and HR professionals interested. <br>
-                            Please download and review my resume and cover letter. <br>
-                            If you have any questions, contact me <a href="#" id="openContactModal2" class="contact-link">here</a>.
-                        </p>
-                    </div>
+                    <p class="texts text-center files-text" style="line-height: 2rem;"
+                        data-animate="animate__animated animate__fadeInDown animate__delay-1s animate__slower">
+                        Dear headhunters and HR professionals interested. <br>
+                        Please download and review my resume and cover letter. <br>
+                        If you have any questions, contact me <a href="#" id="openContactModal2" class="contact-link">here</a>.
+                    </p>
 
-                    <div class="col py-4">
+                    <div class="col py-4 p-0">
                         <a class="btn btn-sm btn-outline-blue btn-resume ms-lg-2" data-animate="animate__animated animate__fadeInLeft animate__delay-1s animate__slow"
                             href="{{ url_for('static', path='/assets/celio_resume.pdf') }}" target="_blank">
                             <i class="bi bi-file-earmark-arrow-down me-1 fs-5"></i> Resume
@@ -443,10 +444,10 @@
             <div class="container-section">
                 <div class="col-12 text-center mb-4">
                     <h2 class="fw-bold text-green" data-animate="animate__animated animate__fadeInDown animate__delay-1s animate__slower">
-                        <i class="bi bi-tools fs-2"></i> Programming Languages, Frameworks & Tools
+                        <i class="bi bi-tools fs-2"></i> Coding, Tools & Frameworks
                     </h2>
                     <div data-animate="animate__animated animate__fadeInDown animate__delay-2s animate__slow">
-                       <span class="texts small">These are languages, tools, and frameworks I have been using and I'm comfortable working with</span>
+                       <span class="texts small">These are languages, tools, and frameworks I have hands-on experience</span>
                     </div>
                 </div>
             </div>
@@ -511,7 +512,7 @@
                     {% endfor %}
                 {% endfor %}
 
-                <div class="inset-clow-btn">
+                <div class="inset-glow-btn">
                     <button type="button" id="pauseBubblesBtn" class="skill-pill-card contacts-pill text-light"
                         aria-pressed="false" aria-label="Pause floating skill bubbles" title="Pause animation">
                         <i class="bi bi-pause-fill" aria-hidden="true"></i> Pause
@@ -528,7 +529,7 @@
             <div class="footer-container">
                 <div class="footer-brand">
                     <div>
-                        <a href="http://127.0.0.1:8000/" class="text-gradient signature signature-color text-decoration-none"
+                        <a href="/" class="text-gradient signature signature-color text-decoration-none"
                             data-animate="animate__animated animate__fadeInUp animate__delay-1s animate__slow">
                             {{ data.name }}
                         </a>
@@ -597,7 +598,7 @@
             <div class="skills-modal-card" role="dialog" aria-modal="true">
                 <div class="skills-modal-header">
                     <div class="col-11 text-center">
-                        <h5 class="text-gradient mb-0 fw-bold"
+                        <h5 class="modal-text-header mb-0 fw-bold"
                             data-modal-animate="animate__animated animate__flipInX animate__delay-1s animate__slow">
                             Technical Skills
                         </h5>
@@ -637,10 +638,10 @@
             <div class="skills-modal-card contact-modal-card" role="dialog" aria-modal="true">
                 <div class="skills-modal-header">
                     <div class="col-11 text-center">
-                        <h5 id="contactModalTitle" class="text-gradient mb-0 fw-bold"
+                        <span id="contactModalTitle" class="modal-text-header mb-0 fw-bold"
                             data-modal-animate="animate__animated animate__flipInX animate__delay-1s animate__slow">
                             Get In Touch
-                        </h5>
+                        </span> <br>
                         <small class="texts">Have a project or role in mind? Send a message directly.</small>
                     </div>
 
@@ -702,27 +703,27 @@
                                      maxlength="3000" placeholder="Tell me about your project or opportunity..." required></textarea>
                                 </div>
                                 <span class="col-12 d-none text-center contact-error" data-animate="animate__animated animate__fadeInDown animate__slow"></span>
+                            </div>
 
-                                <div class="col-12 d-flex justify-content-around">
-                                    <div class="d-flex gap-2">
-                                        <a href="https://github.com" target="_blank" rel="noopener"
-                                            class="skill-pill-card contacts-pill">
-                                            <i class="bi bi-github text-purple"></i>
-                                            <span class="skill-pill-name">GitHub</span>
-                                        </a>
 
-                                        <a href="https://linkedin.com" target="_blank" rel="noopener"
-                                            class="skill-pill-card contacts-pill">
-                                            <i class="bi bi-linkedin text-blue"></i>
-                                            <span class="skill-pill-name">LinkedIn</span>
-                                        </a>
-                                    </div>
+                                <div class="d-flex gap-2">
+                                    <a href="{{ data.github }}" target="_blank" rel="noopener"
+                                        class="skill-pill-card contacts-pill text-purple">
+                                        <i class="bi bi-github"></i>GitHub
+                                    </a>
 
+                                    <a href="{{ data.linkedin }}" target="_blank" rel="noopener"
+                                        class="skill-pill-card contacts-pill text-blue">
+                                        <i class="bi bi-linkedin"></i>LinkedIn
+                                    </a>
+                                </div>
+
+                                <div class="text-end mt-3">
                                     <button id="send-message" type="submit" class="btn btn-outline-orange">
-                                        <i class="bi bi-send-fill me-1"></i> Send
+                                        <i class="bi bi-send-fill"></i> Send
                                     </button>
                                 </div>
-                            </div>
+
                         </form>
 
                         <!-- Confirmation card overlary contact form -->
@@ -735,10 +736,10 @@
                                 Message sent
                             </h2>
 
-                            <span class="text-light-muted mb-1">
-                                Thank you for reaching out! I appreciate your time to message me. I'll reply back to you soon.
+                            <span class="text-light-muted py-2">
+                                Thanks for your message! I appreciate your time. I'll reply back to you soon.
                             </span>
-                            <i class="text-end signature text-light fw-lighter" data-modal-animate="animate__animated animate__fadeInUp animate__delay-1s animate__slower">
+                            <i class="col-12 text-end signature text-light fw-lighter" data-modal-animate="animate__animated animate__fadeInUp animate__delay-1s animate__slower">
                                 Célio Kelly
                             </i>
 
