@@ -73,14 +73,14 @@
 
 
         <!-- Hero Section -->
-        <header class="hero-section position-relative overflow-hidden">
+        <header class="hero-section position-relative">
             <div class="row d-flex justify-content-center">
                 <div class="mt-3 col-sm-3 col-md-4 d-none d-sm-flex justify-content-center align-items-end">
                     <img src="{{ url_for('static', path='images/celio.png') }}"
                         class="hero-portrait" alt="{{ data.name }}">
                 </div>
 
-                <div class="col-11 col-sm-9 col-md-8 col-xxl-6 mt-5 p-3 position-relative" style="z-index: 2;">
+                <div class="col-11 col-sm-9 col-md-8 col-xxl-6 mt-2 p-3 position-relative" style="z-index: 2;">
                     <p class="mono text-green mb-2">
                         <i class="bi bi-geo-fill me-2"></i> {{ data.location }} <br>
                         &bull; Open to Software Developer Roles
@@ -101,7 +101,7 @@
                             I turn complex backend logic into clean and responsive user experiences.
                         </p>
 
-                        <div class="d-flex flex-wrap gap-3 mt-4">
+                        <div class="d-flex flex-wrap gap-3 py-4">
                             <a href="#projects" class="d-block d-md-none btn btn-accent" data-animate="animate__animated animate__fadeInUp animate__delay-1s animate__slow">
                                 <i class="bi bi-file-earmark-code-fill me-2"></i> Works
                             </a>
@@ -127,10 +127,11 @@
         <!-- About & Journey -->
         <section id="about" class="py-4 section-divider">
             <div class="container-section">
-                <div class="col-12 col-md-10 offset-md-1 offset-lg-2 offset-xxl-3">
+                <div class="col-12 col-md-10 offset-md-1 col-xxl-9 offset-xxl-3">
                     <span class="mono text-green small text-uppercase">Journey</span>
-                    <h2 class="fw-bold mb-3">From <label class="text-gradient display-6" data-animate="animate__animated animate__fadeInLeft animate__delay-1s animate__slow">Brazil</label>
-                        to <label class="text-role display-6" data-animate="animate__animated animate__fadeInRight animate__delay-1s animate__slow">Texas</label>: Built on Adaptability
+
+                    <h2 class="fw-bold mb-3">From <label class="text-gradient display-4" data-animate="animate__animated animate__fadeInLeft animate__delay-1s animate__slow">Brazil</label>
+                        to <label class="text-role display-4" data-animate="animate__animated animate__fadeInRight animate__delay-1s animate__slow">Texas</label>: Built on Adaptability
                     </h2>
                 </div>
 
@@ -139,24 +140,26 @@
                     {% include "brazil_usa_avg.html" ignore missing %}
 
                     <div class="col-12 col-sm-11 col-md-6 col-lg-5 col-xxl-4 mt-3">
-                        <span class="d-none d-xxl-block"><br><br></span>
-                        <p class="texts py-2 lh-lg text-justify" data-animate="animate__animated animate__fadeIn animate__delay-1s animate__slow">
+                        <div class="d-none d-xxl-block"><br><br></div>
+
+                        <p class="texts py-2 lh-lg" data-animate="animate__animated animate__fadeIn animate__delay-1s animate__slow">
                             My path into software engineering is driven by persistence and continuous learning. After building my early
-                            foundation with a thecnical degree in <b class="text-green fs-5">Systems Analysis</b> and
-                            <strong class="text-light">.NET / C# development</strong> in Brazil, I moved to Texas in 2017 with a clear
-                            goal: master a new language and earn my Bachelor’s in Computer Science.
+                            foundation with a thecnical degree in <strong class="text-green fw-bolder">Systems Analysis</strong> and
+                            <strong class="text-light">.NET/ C# full-stack</strong> development in Brazil, In 2017 I moved to Texas with
+                            a clear goal: master a new language, culture and earn my Bachelor’s in <strong class="text-green">Computer Science</strong>.
                         </p>
 
                         <p class="texts py-2 lh-lg" data-animate="animate__animated animate__fadeIn animate__delay-2s animate__slower">
-                            In 2024, I graduated from the <b class="text-blue fs-5">University of Texas at Dallas</b>. Adapting to a new
+                            In 2024, I graduated from the <strong class="text-blue">University of Texas at Dallas</strong>. Adapting to a new
                             country, becoming fluent in English, and balancing rigorous CS coursework with real-world development shaped how I
                             engineer software today. I don’t just rely on documentation—I dig into systems, resolve bottlenecks, and ship clean,
                             user-friendly applications.
                         </p>
 
-                        <p class="texts py-2 lh-lg mb-0 text-justify" data-animate="animate__animated animate__fadeIn animate__delay-3s animate__slower">
-                            Today, I specialize in modern <strong class="text-light">Python</strong> ecosystems (<strong class="text-blue">FastAPI, Flask, Django</strong>)
-                            and cloud deployment <strong class="text-light">AWS: EC2, Lambda</strong>, backed by years of cross-platform discipline.
+                        <p class="texts py-2 lh-lg mb-0" data-animate="animate__animated animate__fadeIn animate__delay-3s animate__slow">
+                            Today, I'm focus in modern <strong class="text-light">Python</strong> ecosystems using <strong class="text-light">FastAPI,
+                            Flask, Django</strong> and cloud deployment <strong class="text-light">AWS: EC2, Lambda</strong> and
+                            <strong class="text-light">Azure</strong>, backed by years of cross-platform discipline.
                         </p>
                     </div>
                 </div>
@@ -237,7 +240,9 @@
                 <div class="col-md-10 offset-md-1 px-2 d-flex justify-content-between align-items-end mb-4">
                     <div>
                         <span class="mono text-blue small text-uppercase">Works</span>
-                        <h2 class="fw-bold mb-0" data-animate="animate__animated animate__fadeIn animate__delay-1s animate__slow">Past Experiences</h2>
+                        <h2 class="fw-bold mb-0" data-animate="animate__animated animate__fadeIn animate__delay-1s animate__slow">
+                            Past Experiences
+                        </h2>
                     </div>
 
                     <a href="{{ data.github }}" target="_blank" class="text-decoration-none text-green small fw-semibold">
@@ -249,7 +254,9 @@
                     {% for exp in data.experiences %}
                         <div class="mobile-col-10 col-6 col-lg-4 col-xxl-3 g-3 p-2">
                             <div class="portfolio-card card-green p-4 h-100 d-flex flex-column justify-content-between"
-                                data-animate="animate__animated animate__fadeInUp animate__slower" style="animation-delay: {{ loop.index0 * 0.65 }}s;">
+                                data-animate="animate__animated animate__fadeInUp animate__slower"
+                                style="animation-delay: {{ loop.index0 * 0.45 }}s;">
+
                                 <div>
                                     <div class="d-flex align-items-start mb-2">
                                         <span class="mono text-green small">{{ exp.company }}</span>
@@ -306,7 +313,9 @@
                     {% for more_exp in data.more_experience %}
                         <div class="col-11 col-sm-9 col-md-6 col-lg-5 col-xxl-4">
                             <div class="portfolio-card card-green p-4 h-100 d-flex flex-column justify-content-between"
-                                data-animate="animate__animated animate__fadeInUp animate__slower" style="animation-delay: {{ loop.index0 * 0.85 }}s;">
+                                data-animate="animate__animated animate__fadeInUp animate__slower"
+                                style="animation-delay: {{ loop.index0 * 0.55 }}s;">
+
                                 <div>
                                     {% if more_exp.company %}
                                         <div class="d-flex align-items-start mb-2">
@@ -365,18 +374,19 @@
                 <h3 class="fw-bold text-blue mb-3" data-animate="animate__animated animate__fadeIn animate__delay-1s animate__slower">
                     <i class="bi bi-layers me-2"></i>Earlier Projects &amp; Full-Stack Foundation
 
-                    <div class="mt-2 fw-light" style="color: #495057; font-size: 13px;">
-                        <i class="bi bi-asterisk"></i> hover the card to flip it</div>
+                    <div class="mt-2 fw-light text-muted text-end" style="font-size: 11.5px;">
+                        <i class="bi bi-asterisk"></i> hover/ tap the card to flip
+                    </div>
                 </h3>
 
                 <div class="row justify-content-evenly g-4 mt-4">
                     {% for project in data.projects %}
-                        <div class="col-x col-9 col-md-4 col-xxl-3">
+                        <div class="col-x col-9 col-md-4 col-lg-3 col-xxl-2">
                             <div class="card-container">
                                 <div class="card-inner">
                                     <!-- PROJECT CARD FRONT SIDE -->
-                                    <div class="front-card project-card text-center p-3" data-animate="animate__animated animate__fadeInUp animate__slower"
-                                        style="animation-delay: {{ loop.index0 * 0.75 }}s;">
+                                    <div class="front-card prj-card-hidden text-center p-3" data-animate="animate__animated animate__zoomIn animate__slower"
+                                        style="animation-delay: {{ loop.index0 * 0.45 }}s;">
                                         <img src="{{ url_for('static', path='/images/'~ project.icon ) }}" width="145" height="145" alt="Flutter">
 
                                         <h5 class="fw-bold text-light">{{ project.role }}</h5>
@@ -384,7 +394,7 @@
                                     </div>
 
                                     <!-- PROJECT CARD BACK SIDE -->
-                                    <div class="back-card project-card p-3 d-flex flex-column justify-content-between">
+                                    <div class="back-card prj-card-hidden p-3 d-flex flex-column justify-content-between">
                                         <div class="text-center h-100" style="overflow-y: scroll;">
                                             <div class="fw-bold text-light fs-5 py-2">Project Description</div>
                                             <p class="texts mb-0 lh-lg">{{ project.detail }}</p>
@@ -410,7 +420,7 @@
 
         <!-- Resume & Cover Letter links -->
         <section id="files" class="download-section py-5">
-            <div class="container py-3">
+            <div class="container-section py-3">
                 <div class="row d-flex text-center">
                     <h1 class="display-4 fw-bold py-3 p-0 text-gradient" data-animate="animate__animated animate__flash animate__delay-1s animate__repeat-2 animate__slow">
                         Download Files
@@ -418,8 +428,8 @@
 
                     <p class="texts text-center files-text" style="line-height: 2rem;"
                         data-animate="animate__animated animate__fadeInDown animate__delay-1s animate__slower">
-                        Dear headhunters and HR professionals interested. <br>
-                        Please download and review my resume and cover letter. <br>
+                        Dear headhunters and HR professionals <br>
+                        download and review the files content. <br>
                         If you have any questions, contact me <a href="#" id="openContactModal2" class="contact-link">here</a>.
                     </p>
 
@@ -441,7 +451,7 @@
 
         <!-- Skills -->
         <section id="skills" class="text-center py-4">
-            <div class="container-section">
+            <div>
                 <div class="col-12 text-center mb-4">
                     <h2 class="fw-bold text-green" data-animate="animate__animated animate__fadeInDown animate__delay-1s animate__slower">
                         <i class="bi bi-tools fs-2"></i> Coding, Tools & Frameworks
@@ -493,7 +503,7 @@
                 </nav>
             </div>
 
-            <div class="bubbles-cluster">
+            <div class="row bubbles-cluster">
                 {% for categ, items in data.skills.items() %}
                     {% for skill in items %}
                         {% set years = skill.experience | int %}
@@ -512,7 +522,7 @@
                     {% endfor %}
                 {% endfor %}
 
-                <div class="inset-glow-btn">
+                <div class="d-flex justify-content-center inset-glow-btn">
                     <button type="button" id="pauseBubblesBtn" class="skill-pill-card contacts-pill text-light"
                         aria-pressed="false" aria-label="Pause floating skill bubbles" title="Pause animation">
                         <i class="bi bi-pause-fill" aria-hidden="true"></i> Pause
@@ -527,15 +537,15 @@
             <div class="footer-glow-line"></div>
 
             <div class="footer-container">
-                <div class="footer-brand">
-                    <div>
-                        <a href="/" class="text-gradient signature signature-color text-decoration-none"
-                            data-animate="animate__animated animate__fadeInUp animate__delay-1s animate__slow">
-                            {{ data.name }}
-                        </a>
-                    </div>
+                <div>
+                    <a href="/" class="ms-4 text-gradient signature signature-color text-decoration-none"
+                        data-animate="animate__animated animate__fadeInUp animate__delay-1s animate__slow">
+                        {{ data.name }}
+                    </a>
 
-                    <p class="footer-tagline fw-light">Building clean, fast, scalable, and reliable software experiences.</p>
+                    <p class="footer-tagline fw-light">
+                        Efficient and detailed, I develop apps. <br> I biuld software experiences.
+                    </p>
 
                     <div class="footer-status">
                         <span class="status-dot"></span>
@@ -585,8 +595,8 @@
 
             <div class="footer-bottom text-center">
                 <p class="texts fw-light">
-                    &copy; 2026 Built by {{ data.name.split(' ')[0] }} with
-                    <span class="text-light">Python</span> &amp; <span class="text-light">FastAPI</span>.
+                    &copy; 2026 Built by {{ data.name.split(' ')[0] }}.
+                    <a href="#" class="ms-3 text-light">Policy</a>.
                 </p>
                 <a href="#" class="back-to-top">Back to top <i class="bi bi-arrow-up"></i></a>
             </div>
@@ -600,7 +610,7 @@
                     <div class="col-11 text-center">
                         <h5 class="modal-text-header mb-0 fw-bold"
                             data-modal-animate="animate__animated animate__flipInX animate__delay-1s animate__slow">
-                            Technical Skills
+                            Tech Skills
                         </h5>
                         <small class="texts">Categorized overview with years of hands-on experience</small>
                     </div>
@@ -661,30 +671,31 @@
 
                             <div class="row g-3">
                                 <div class="col-md-6">
-                                    <label class="contact-label required" for="contactName">Name</label>
+                                    <label for="contactName" class="contact-label required" for="contactName">Name</label>
                                     <input type="text" id="contactName" name="name" class="contact-input"
-                                     maxlength="50" placeholder="Your name" required>
+                                     maxlength="50" placeholder="Your name" required autocomplete="true">
                                 </div>
 
                                 <div class="col-md-6">
-                                    <label class="contact-label" for="contactCompany">Company</label>
+                                    <label for="contactCompany" class="contact-label" for="contactCompany">Company</label>
                                     <input type="text" id="contactCompany" name="company" class="contact-input"
-                                    maxlength="70" placeholder="Company name">
+                                    maxlength="70" placeholder="Company name" autocomplete="true">
                                 </div>
 
                                 <div class="col-md-6">
-                                    <label class="contact-label required" for="contactEmail">Email</label>
+                                    <label for="contactEmail" class="contact-label required" for="contactEmail">Email</label>
                                     <input type="email" id="contactEmail" name="email" class="contact-input"
-                                    max="100" placeholder="you@example.com" required>
+                                    max="100" placeholder="you@example.com" required autocomplete="true">
                                 </div>
 
                                 <div class="col-md-6">
-                                    <label class="contact-label" for="contactPhone">Phone</label>
-                                    <input type="tel" id="contactPhone" name="phone" class="contact-input" placeholder="(555) 123-4567" maxlength="14" inputmode="numeric">
+                                    <label form="contactPhone" class="contact-label" for="contactPhone">Phone</label>
+                                    <input type="tel" id="contactPhone" name="phone" class="contact-input" placeholder="(555) 123-4567"
+                                        maxlength="14" inputmode="numeric" autocomplete="false">
                                 </div>
 
                                 <div class="col-12">
-                                    <label class="contact-label" for="contactSubject">Subject</label>
+                                    <label for="contactSubject" class="contact-label" for="contactSubject">Subject</label>
                                     <div class="select-wrapper">
                                         <select id="contactSubject" name="subject" class="contact-input contact-select" required>
                                             <option value="" disabled selected>Select a subject...</option>
@@ -698,7 +709,7 @@
                                 </div>
 
                                 <div class="col-12">
-                                    <label class="contact-label required" for="contactMessage">Message</label>
+                                    <label for="contactMessage" class="contact-label required" for="contactMessage">Message</label>
                                     <textarea id="contactMessage" name="message" rows="9" class="contact-input"
                                      maxlength="3000" placeholder="Tell me about your project or opportunity..." required></textarea>
                                 </div>

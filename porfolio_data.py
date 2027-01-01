@@ -10,7 +10,7 @@ PORTFOLIO_DATA = {
         {
             "title": "Full-Stack Blog & Job Board Platform",
             "company": "Delivery-TI",
-            "period": "02/2025 – 07/2025",
+            "period": "Feb – Jul/2025",
             "summary": "Prototyped a responsive multi-device UI in Figma and engineered a full-stack web app enabling user profiles, posts, comments, and company job listings.",
             "impact": "Refactored endpoints to run asynchronously, boosting performance by 25% and eliminating request errors on AWS EC2.",
             "stack": [
@@ -66,7 +66,7 @@ PORTFOLIO_DATA = {
         {
             "title": "Delivery-TI Website",
             "company": "Delivery-TI",
-            "period": "03/2010 – 07/2010",
+            "period": "Mar – Jul/2010",
             "summary": "Built my own company website Delivery-TI to highlight work I have completed. It’s secure with input validations, responsive to enhance user experience, and scalable to multipage application.",
             "impact": "Implemented the company website to promote its projects, producs, and services. It follows C# best pratctice and documentation avoiding system interoperability and errors.",
             "stack": [

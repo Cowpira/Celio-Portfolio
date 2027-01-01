@@ -26,6 +26,7 @@ body {
     color: var(--accent-white);
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     line-height: 1.65;
+    overflow-x: hidden;
     background-image:
       radial-gradient(ellipse 80% 45% at 20% 0%, rgba(16, 185, 129, 0.16), transparent 70%),
       radial-gradient(ellipse 75% 40% at 85% 5%, rgba(59, 130, 246, 0.16), transparent 70%),
@@ -516,19 +517,6 @@ code, .mono { font-family: 'JetBrains Mono', monospace; }
   box-shadow: 0 7px 24px rgba(2, 106, 148, 0.42);
 }
 
-.project-card {
-  background-color: var(--bg-card);
-  border-radius: 0.85rem;
-  transition: background-color .85s, box-shadow .99s;
-}
-
-.card-container:hover .project-card {
-  background-color: var(--bg-card-hover);
-  box-shadow:
-    3px 0 6px 3px rgba(16, 185, 129, .34),
-    0 3px 10px 8px rgba(2, 106, 148, .33);
-}
-
 .prj-langs{
     font-size: 11.7px;
     font-weight: 200;
@@ -553,7 +541,71 @@ code, .mono { font-family: 'JetBrains Mono', monospace; }
 .card-container:hover .card-inner { transform: rotateY(180deg); }
 
 /* Forces both faces to stack identically on top of each other */
+@property --metal-angle {
+  syntax: "<angle>";
+  initial-value: 135deg;
+  inherits: false;
+}
+
 .front-card, .back-card {
+  position: relative;
+  border-radius: 12px;
+  background: #1e222a;
+  border: none;
+  transition: background-color 1.2s, box-shadow 1.9s;
+}
+
+.front-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(
+    from var(--metal-angle),
+    #4b5563 0%,     /* dark steel */
+    #9ca3af 20%,    /* mid silver */
+    #f9fafb 32%,    /* bright metallic shine */
+    #9ca3af 44%,    /* mid silver */
+    #4b5563 62%,    /* dark steel */
+    #d1d5db 80%,    /* secondary soft reflection */
+    #4b5563 100%
+  );
+  mask: linear-gradient(#fff 0 0) content-box,
+  linear-gradient(#fff 0 0);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  animation: metal-shine 10s linear infinite;
+}
+
+.front-card {
+  border-radius: 12px;
+  border: 2px solid;
+  /* Darker top/left + brighter bottom/right creates the inset metal rim */
+  border-color: #525866 #c4c9d4 #e2e6ee #636a78;
+  box-shadow:
+    inset 0 1px 1px rgba(0, 0, 0, 0.6),   /* tight rim shadow only */
+    0 1px 0 rgba(255, 255, 255, 0.15);    /* subtle outer bottom edge highlight */
+}
+
+.card-container:hover .back-card {
+  box-shadow:
+    0 3px 8px 6px rgba(216, 216, 216, 0.56),
+    3px 0 4px 3px rgba(140, 140, 140, 0.56);
+}
+
+@keyframes metal-shine {
+  to {
+    --metal-angle: 495deg; /* 135deg + 360deg for a seamless loop */
+  }
+}
+
+
+.prj-card-hidden {
     position: absolute;
     top: 0;
     left: 0;
@@ -634,7 +686,7 @@ code, .mono { font-family: 'JetBrains Mono', monospace; }
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: 2.5rem;
+    gap: 1.3rem;
     padding-bottom: 2.5rem;
     border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
@@ -642,7 +694,7 @@ code, .mono { font-family: 'JetBrains Mono', monospace; }
 .accent-dot { color: #70e000; }
 
 .footer-tagline {
-    margin: 0.65rem 0 1.1rem;
+    margin: .5rem 0 1.2rem;
     max-width: 300px;
     line-height: 1.5;
     font-family: "Raleway", sans-serif;
@@ -653,7 +705,8 @@ code, .mono { font-family: 'JetBrains Mono', monospace; }
 .footer-status {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    margin-left: 30px;
+    gap: .5rem;
     font-size: 0.82rem;
     color: #cbd5e1;
     background: rgba(64, 159, 75, 0.34);
@@ -672,7 +725,7 @@ code, .mono { font-family: 'JetBrains Mono', monospace; }
 
 .footer-links-group {
     display: flex;
-    gap: 4rem;
+    gap: 2rem;
 }
 
 .footer-col h4 {
@@ -1077,7 +1130,6 @@ code, .mono { font-family: 'JetBrains Mono', monospace; }
 .inset-glow-btn{
     position: absolute;
     bottom: 15px;
-    left: 43%;
     z-index: 1000;
 }
 
@@ -1471,11 +1523,6 @@ code, .mono { font-family: 'JetBrains Mono', monospace; }
         width: 97.33333333% !important;
     }
 
-    .footer-links-group {
-        gap: 2.5rem;
-        margin-left: 3rem;
-    }
-
     .back-to-top{
         display: none;
         margin-left: 7rem;
@@ -1483,6 +1530,16 @@ code, .mono { font-family: 'JetBrains Mono', monospace; }
     }
     .back_top_md{ display: block;}
     .modal-text-header{ font-size: 2.4rem !important; }
+}
+
+@media (max-width: 711px){
+    .footer-links-group {
+        width: 100%;
+        margin-top: 2.2rem;
+        gap: 8rem;
+        align-content: center;
+        justify-content: center;
+    }
 }
 
 @media (max-width: 767px) {
@@ -1493,7 +1550,7 @@ code, .mono { font-family: 'JetBrains Mono', monospace; }
     }
 
     .navbar-brand { margin-top: -21px !important; }
-    .text-gradient, .text-role{ font-size: 2.7rem !important; }
+    .text-gradient, .text-role{ font-size: 2.6rem !important; }
     .mobile-avg{ display: block !important; }
     .celio-img-none{ display: none; }
     .navbar-nav .nav-link::after {  width: 12%; left: 0 !important; }
