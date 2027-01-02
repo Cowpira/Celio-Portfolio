@@ -1,13 +1,12 @@
 const phrases=[
      { text: "Célio F. Kelly", colorClass: "text-gradient" },
-     { text: "Fullstack Dev", colorClass: "text-role" }
+     { text: "a Full-Stack Developer", colorClass: "text-role" }
    ];
 
    const typeSpeed= 140;
    const delSpeed= 80;
    const initDelay= 1700;
    const pauseDuration= 3000;
-
    const textEl= document.getElementById("name_role");
    const cursorEl= document.getElementById("cursor");
    textEl.textContent= "";
