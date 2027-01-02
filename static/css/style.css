@@ -96,7 +96,7 @@ body {
 
 .contact-link{
     color: var(--accent-green);
-    font-weight: 700;
+    font-weight: 500;
     text-decoration: none;
 }
 .contact-link:hover{ color: var(--accent-light_gray); }
@@ -104,7 +104,8 @@ body {
 code, .mono { font-family: 'JetBrains Mono', monospace; }
 .text-green { color: var(--accent-green); }
 .text-blue { color: var(--accent-blue); }
-.text-purple { color: var(--accent-purple);}
+.text-purple { color: var(--accent-purple); }
+.text-orange { color: var(--accent-orange); }
 
 /* Navbar top menu */
 .navbar-custom {
@@ -416,10 +417,11 @@ code, .mono { font-family: 'JetBrains Mono', monospace; }
 
 /* Hero Glow */
 .hero-section {
-  padding-top: 6.5rem !important;
-  background:
-    radial-gradient(circle at 15% 20%, rgba(16, 185, 129, 0.11), transparent 40%),
-    radial-gradient(circle at 85% 30%, rgba(56, 189, 248, 0.11), transparent 40%);
+    height: 1010px;
+    padding-top: 6.5rem !important;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(16, 185, 129, 0.11), transparent 40%),
+        radial-gradient(circle at 85% 30%, rgba(56, 189, 248, 0.11), transparent 40%);
 }
 
 .hero-portrait-wrap { position: relative; }
@@ -660,7 +662,7 @@ code, .mono { font-family: 'JetBrains Mono', monospace; }
 
 /* Footer Layout & Theme */
 .site-footer {
-    padding: 0 1.5rem 2.5rem;
+    padding: 0 1.3rem 1rem;
     background: rgba(11, 15, 23, 0.45);
     backdrop-filter: blur(8px);
     color: #94a3b8;
@@ -801,21 +803,21 @@ code, .mono { font-family: 'JetBrains Mono', monospace; }
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 1rem;
-    font-size: 0.85rem;
+    gap: .6rem;
+    font-size: .85rem;
 }
 
 .back-to-top {
     color: #94a3b8;
+    padding: .1rem 1.5rem;
     text-decoration: none;
     display: inline-flex;
+    flex-direction: column;
     align-items: center;
-    gap: 0.35rem;
+    justify-content: center;
     transition: color 0.2s ease;
 }
-.back_top_md{ display: none;}
 .back-to-top:hover { color: #70e000; }
-
 
 .mobile-svg{
     width: 100%;
@@ -1522,13 +1524,6 @@ code, .mono { font-family: 'JetBrains Mono', monospace; }
         flex: 0 0 auto;
         width: 97.33333333% !important;
     }
-
-    .back-to-top{
-        display: none;
-        margin-left: 7rem;
-        float: right;
-    }
-    .back_top_md{ display: block;}
     .modal-text-header{ font-size: 2.4rem !important; }
 }
 
@@ -1540,6 +1535,14 @@ code, .mono { font-family: 'JetBrains Mono', monospace; }
         align-content: center;
         justify-content: center;
     }
+
+    .footer-content{
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
 }
 
 @media (max-width: 767px) {
@@ -1548,7 +1551,6 @@ code, .mono { font-family: 'JetBrains Mono', monospace; }
         padding: 1.5rem;
         border-radius: 0.5rem;
     }
-
     .navbar-brand { margin-top: -21px !important; }
     .text-gradient, .text-role{ font-size: 2.6rem !important; }
     .mobile-avg{ display: block !important; }
